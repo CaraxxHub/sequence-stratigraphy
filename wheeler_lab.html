@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-open-from="2026-11-30T14:30:00+01:00">
+<head>
+<script src="assets/access.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wheeler Lab | Sequence Stratigraphy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one shared figure (section above, Wheeler diagram below, same distance axis); everything else serves it. */
+:root{
+  --bg:#F3F5F8; --panel:#FFFFFF; --ink:#14202E; --muted:#566373; --rule:#D3DAE2; --accent:#04316A; --accent-ink:#FFFFFF;
+  --good:#1B7F4B; --bad:#B3261E;
+  --fluvial:#8DB870; --shore:#F1CB5B; --offshore:#9FB4C9; --substrate:#D8D1C4; --sea:rgba(52,128,196,.20);
+  --su:#D7263D; --bsfr:#E67E14; --cc:#A4189C; --mrs:#1565C0; --mfs:#00796B; --wrs:#6D4C41;
+  --display:"Merriweather",Georgia,serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1520; --panel:#141E2C; --ink:#E7EDF4; --muted:#9BA9B9; --rule:#2B3849; --accent:#8CBBF5; --accent-ink:#0D1520;
+    --good:#5CCB8E; --bad:#FF8A80;
+    --fluvial:#6F9C58; --shore:#D8B24B; --offshore:#6F88A2; --substrate:#3B4048; --sea:rgba(90,160,225,.22);
+    --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1520; --panel:#141E2C; --ink:#E7EDF4; --muted:#9BA9B9; --rule:#2B3849; --accent:#8CBBF5; --accent-ink:#0D1520;
+  --good:#5CCB8E; --bad:#FF8A80;
+  --fluvial:#6F9C58; --shore:#D8B24B; --offshore:#6F88A2; --substrate:#3B4048; --sea:rgba(90,160,225,.22);
+  --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.eyebrow a{color:inherit}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-size:28px;line-height:1.15;margin:2px 0 0;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 14px var(--body);padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+nav button .n{display:inline-block;min-width:1.4em;color:var(--muted);font-variant-numeric:tabular-nums}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+nav button[aria-selected="true"] .n{color:inherit;opacity:.75}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lead{max-width:78ch;margin:0;font-size:16px}
+.lead b{font-weight:600}
+.fig{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px}
+canvas{display:block;width:100%;touch-action:pan-y}
+.below{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){.below{grid-template-columns:minmax(0,1fr)} h1{font-size:23px}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{font:700 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{font:600 14px var(--body);padding:8px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+input[type=range]{flex:1 1 220px;min-width:140px;accent-color:var(--accent)}
+.step{font-variant-numeric:tabular-nums;font-weight:600;min-width:9ch}
+.say{margin:10px 0 0;min-height:3em}
+.say .tag{display:inline-block;font:700 12px var(--body);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:6px;color:#fff}
+.tag.NR{background:#B98A12}.tag.FR{background:#C2273A}.tag.T{background:#1565C0}.tag.Z{background:#667}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+ul.notes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);padding:6px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip i{width:18px;height:0;border-top:3px solid currentColor;display:inline-block}
+.chip[aria-pressed="false"]{opacity:.45}
+.rule{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}
+.rule b{font-weight:700}
+label.sl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+label.sl span.k{flex:0 0 13em;font-weight:600}
+label.sl output{font-variant-numeric:tabular-nums;min-width:5ch;text-align:right;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;max-width:100ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow"><a href="index.html">Sequence Stratigraphy</a> › <a href="module6_wheeler.html">Module 6</a> › Wheeler Lab</div>
+      <h1>Wheeler Lab</h1>
+    </div>
+    <nav role="tablist" aria-label="Parts of the lab">
+      <button role="tab" id="tab-watch" data-tab="watch"><span class="n">1</span>Watch</button>
+      <button role="tab" id="tab-build" data-tab="build"><span class="n">2</span>Build</button>
+      <button role="tab" id="tab-surfaces" data-tab="surfaces"><span class="n">3</span>Surfaces</button>
+      <button role="tab" id="tab-experiment" data-tab="experiment"><span class="n">4</span>Experiment</button>
+    </nav>
+  </header>
+
+  <p class="lead" id="lead"></p>
+
+  <div class="fig"><canvas id="cv" aria-label="Cross-section above, Wheeler diagram below, sharing the distance axis"></canvas></div>
+
+  <div class="below">
+    <section class="card" id="ctl">
+      <!-- WATCH -->
+      <div data-for="watch">
+        <h2>Time</h2>
+        <div class="row">
+          <button class="btn primary" id="play">Play from the start</button>
+          <button class="btn" id="prev" aria-label="Previous step">◀</button>
+          <input type="range" id="time" min="0" max="30" step="1" value="30" aria-label="Time step">
+          <button class="btn" id="next" aria-label="Next step">▶</button>
+          <span class="step" id="steplab"></span>
+        </div>
+        <p class="say" id="say" aria-live="polite"></p>
+      </div>
+      <!-- BUILD -->
+      <div data-for="build" hidden>
+        <h2 id="bhead">Layer 1 of 7</h2>
+        <p style="margin:0 0 10px" id="btask"></p>
+        <div class="row">
+          <button class="btn primary" id="bcheck">Check</button>
+          <button class="btn" id="bshow">Show me</button>
+          <button class="btn" id="bnext" disabled>Next layer</button>
+          <button class="btn" id="breset">Start again</button>
+        </div>
+        <p class="say" id="bsay" aria-live="polite"></p>
+      </div>
+      <!-- SURFACES -->
+      <div data-for="surfaces" hidden>
+        <h2>Surfaces in both views</h2>
+        <div class="chips" id="chips"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="qstart">Test yourself</button>
+          <button class="btn" id="qskip" hidden>I don't know, show me</button>
+          <button class="btn" id="qnext" hidden>Next surface</button>
+          <span class="step" id="qscore"></span>
+        </div>
+        <div class="rule" id="srule" aria-live="polite"></div>
+      </div>
+      <!-- EXPERIMENT -->
+      <div data-for="experiment" hidden>
+        <h2>Change the controls</h2>
+        <label class="sl" for="amp"><span class="k">Base-level fall</span><input type="range" id="amp" min="0" max="26" step="1" value="20"><output id="ampo"></output></label>
+        <label class="sl" for="sup"><span class="k">Sediment supply</span><input type="range" id="sup" min="0.4" max="2.5" step="0.1" value="1"><output id="supo"></output></label>
+        <div class="row" style="margin-top:6px"><button class="btn" id="xreset">Back to the reference run</button></div>
+        <p class="say" id="xsay" aria-live="polite"></p>
+      </div>
+      <div class="row" style="margin-top:12px;border-top:1px solid var(--rule);padding-top:12px">
+        <span style="color:var(--muted);font-weight:600">Colour the section by</span>
+        <button class="btn" id="cfac" aria-pressed="true">Environment</button>
+        <button class="btn" id="cage" aria-pressed="false">Age</button>
+      </div>
+    </section>
+    <aside class="card">
+      <h2 id="nhead">What to notice</h2>
+      <ul class="notes" id="notes"></ul>
+    </aside>
+  </div>
+
+  <footer>
+    The section is a schematic geometric model of a shoreline system on a ramp, run in 30 equal time steps with constant sediment supply. It is built to show geometry and timing, and it is not a process simulation; the vertical scale is strongly exaggerated. Timing of surfaces follows Catuneanu (2006, <i>Principles of Sequence Stratigraphy</i>, Figs 4.7 and 5.5). The time–distance chart follows Wheeler (1958, AAPG Bulletin 42, 1047–1063).
+  </footer>
+</div>
+
+<script>
+// Schematic geometric forward model of a dip-oriented shoreline system (illustrative, not a process simulator).
+function runModel(P){
+  P = Object.assign({N:30, L:100, nx:401, supply:1, amp:20}, P||{});
+  const N=P.N, L=P.L, nx=P.nx, dx=L/(nx-1);
+  const sf=0.5, Hc=14, lam=3.2, sp=1.5, wsf=1.2, Linc=9, dsh=7, S=46*P.supply, eps=0.3, d0=1.3, ld=10;
+  const x=new Float64Array(nx), z0=new Float64Array(nx);
+  for(let i=0;i<nx;i++){x[i]=i*dx; z0[i]=40-0.9*x[i]-0.001*x[i]*x[i];}
+  const A=P.amp, kt=[0,0.2,0.4334,0.5667,0.8,1], kz=[10,12.5,12.5-A,14.5-A,27-0.6*A,29.5-0.6*A];
+  const rsl=pchip(kt,kz);
+  const tops=[z0], sl=[rsl(0)], xs=[0], env=[null], cutZ=[null], cutT=[null];
+  // initial shoreline: where substrate meets sea level
+  for(let i=0;i<nx;i++){ if(z0[i]<=sl[0]){xs[0]=x[i];break;} }
+  const dr=Hc*(1-Math.exp(-wsf/lam))+sp*wsf;
+  const build=(top,xsh,s,fall,xprev,sprev,cut)=>{
+    const nt=new Float64Array(nx), trans=xsh<xprev;
+    for(let i=0;i<nx;i++){
+      const xi=x[i], tp=top[i];
+      if(xi<=xsh){
+        const fl=s+sf*(xsh-xi);
+        if(fl>tp) nt[i]= (fall && xi<=xprev)? tp : fl;
+        else nt[i]= fall? tp-(tp-fl)*Math.exp(-(xsh-xi)/Linc) : tp;
+      } else {
+        const u=xi-xsh, m=s-(Hc*(1-Math.exp(-u/lam))+sp*u);
+        if(u<=wsf){ nt[i]=m; if(cut&&trans&&m<tp-1e-6){cut.z[i]=m;cut.t[i]=1;} }
+        else {
+          let base=tp;
+          if(trans && xi<=xprev+wsf){ // zone swept by the retreating shoreface: wave ravinement
+            const f=Math.min(1,Math.max(0,(xprev+wsf-xi)/(xprev-xsh))), c=sprev+(s-sprev)*f-dr;
+            if(c<tp-1e-6){ base=c; if(cut){cut.z[i]=c;cut.t[i]=f;} }
+          }
+          nt[i]=Math.max(base,m)+d0*Math.exp(-u/ld)*Math.min(1,(u-wsf)/0.8);
+        }
+      }
+    }
+    return nt;
+  };
+  const net=(top,nt)=>{let a=0;for(let i=0;i<nx;i++)a+=nt[i]-top[i];return a*dx;};
+  for(let k=1;k<=N;k++){
+    const s=rsl(k/N), top=tops[k-1], fall=s<sl[k-1]-1e-9;
+    let lo=0, hi=L;
+    for(let it=0;it<40;it++){const mid=(lo+hi)/2; if(net(top,build(top,mid,s,fall,xs[k-1],sl[k-1]))>S) hi=mid; else lo=mid;}
+    const xsh=(lo+hi)/2, cut={z:new Float64Array(nx).fill(NaN),t:new Float64Array(nx).fill(NaN)}, nt=build(top,xsh,s,fall,xs[k-1],sl[k-1],cut), e=new Uint8Array(nx);
+    for(let i=0;i<nx;i++){ e[i]= x[i]<=xsh ? ((fall&&x[i]>xs[k-1])?2:1) : ((s-nt[i])<=dsh ? 2 : 3); }
+    tops.push(nt); sl.push(s); xs.push(xsh); env.push(e); cutZ.push(cut.z); cutT.push(cut.t);
+  }
+  // phases: FR forced regression, NR normal regression, T transgression
+  const phase=[null];
+  for(let k=1;k<=N;k++){
+    if(sl[k]<sl[k-1]-1e-9) phase.push('FR');
+    else if(xs[k]<xs[k-1]-0.05) phase.push('T');
+    else phase.push('NR');
+  }
+  const dep=[null], ero=[null];
+  for(let k=1;k<=N;k++){
+    const d=new Uint8Array(nx), r=new Uint8Array(nx);
+    for(let i=0;i<nx;i++){ const dz=tops[k][i]-tops[k-1][i]; if(dz>eps)d[i]=1; else if(dz<-eps) r[i]= x[i]<=xs[k]?1:(phase[k]==='T'?3:(phase[k]==='FR'?2:4)); }
+    dep.push(d); ero.push(r);
+  }
+  const events=[];
+  for(let k=1;k<N;k++){
+    const a=phase[k], b=phase[k+1];
+    if(a!=='FR'&&b==='FR') events.push({type:'BSFR',k});
+    if(a==='FR'&&b!=='FR') events.push({type:'CC',k});
+    if(a!=='T'&&b==='T') events.push({type:'MRS',k});
+    if(a==='T'&&b!=='T') events.push({type:'MFS',k});
+  }
+  return {P,N,L,nx,dx,x,z0,tops,sl,xs,env,phase,dep,ero,events,eps,cutZ,cutT,rsl};
+}
+// monotone cubic (Fritsch-Carlson) interpolation
+function pchip(X,Y){
+  const n=X.length,h=[],d=[],m=new Array(n);
+  for(let i=0;i<n-1;i++){h.push(X[i+1]-X[i]);d.push((Y[i+1]-Y[i])/h[i]);}
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++){ m[i]=(d[i-1]*d[i]<=0)?0:(h[i-1]+h[i])*3/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]); }
+  return t=>{let i=0;while(i<n-2&&t>X[i+1])i++;const s=(t-X[i])/h[i],s2=s*s,s3=s2*s;
+    return (2*s3-3*s2+1)*Y[i]+(s3-2*s2+s)*h[i]*m[i]+(-2*s3+3*s2)*Y[i+1]+(s3-s2)*h[i]*m[i+1];};
+}
+// state of the record as preserved at time K
+function preserved(M,K){
+  const {nx,tops,eps}=M, eff=new Array(K+1);
+  let run=new Float64Array(nx).fill(Infinity);
+  for(let k=K;k>=0;k--){ const e=new Float64Array(nx); for(let i=0;i<nx;i++){ run[i]=Math.min(run[i],tops[k][i]); e[i]=run[i]; } eff[k]=e; }
+  return eff; // layer k thickness = eff[k]-eff[k-1]
+}
+
+
+</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const cv=$('#cv'), ctx=cv.getContext('2d');
+const NAMES={NR:'Normal regression',FR:'Forced regression',T:'Transgression'};
+const SURF_INFO={
+  BSFR:{name:'Basal surface of forced regression',rule:'The sea floor at the <b>onset of base-level fall</b> at the shoreline. One instant, so it is a horizontal time line on the Wheeler diagram, and it exists only seaward of the shoreline of that moment.'},
+  SU:{name:'Subaerial unconformity',rule:'In time it is <b>an area, and no line</b>: the gap that opens landward of the shoreline while base level falls and widens basinward as the shoreline regresses. It closes only when fluvial onlap returns, later the further landward you go.'},
+  CC:{name:'Correlative conformity',rule:'The sea floor at the <b>end of base-level fall</b> (sensu Hunt & Tucker 1992). A time line that starts where the subaerial unconformity ends: at the shoreline of that moment.'},
+  MRS:{name:'Maximum regressive surface',rule:'The <b>end of regression</b>: the shoreline has reached its most basinward position and turns landward. Read it from the turn of the shoreline path.'},
+  WRS:{name:'Transgressive wave-ravinement surface',rule:'Cut by waves at the retreating shoreline, so it is <b>younger landward</b>: a sloping line on the Wheeler diagram, with removed record below it. Like the subaerial unconformity, it is diachronous.'},
+  MFS:{name:'Maximum flooding surface',rule:'The <b>end of transgression</b>: the shoreline is at its most landward position and turns basinward. Offshore, many time lines merge on it (condensed section) and the next layers downlap onto it.'}
+};
+const ORDER=['BSFR','SU','CC','MRS','WRS','MFS'];
+const st={tab:'watch',K:30,play:false,colorBy:'facies',hoverK:null,P:{supply:1,amp:20},
+  show:{BSFR:true,SU:true,CC:true,MRS:true,WRS:true,MFS:true},focus:null,quiz:null,build:null};
+let M,FIN,SF,G={},css={};
+
+/* ---------- analysis ---------- */
+function analyse(M,K){
+  const eff=preserved(M,K), nx=M.nx, pres=[null], runs=[null], vac=[null];
+  for(let k=1;k<=K;k++){
+    const p=new Uint8Array(nx);
+    for(let i=0;i<nx;i++) p[i]=(eff[k][i]-eff[k-1][i])>M.eps?1:0;
+    // close gaps under 1.5 km, drop slivers under 0.75 km (below the resolution of the diagram)
+    let i=0; while(i<nx){ if(!p[i]){ let j=i; while(j<nx&&!p[j])j++; if(i>0&&j<nx&&(j-i)<=6) for(let q=i;q<j;q++)p[q]=1; i=j; } else i++; }
+    const r=[]; i=0; while(i<nx){ if(p[i]){ let j=i; while(j<nx&&p[j])j++; if(j-i<3){ for(let q=i;q<j;q++)p[q]=0; } else r.push([i,j-1]); i=j; } else i++; }
+    const v=new Uint8Array(nx); for(let q=0;q<nx;q++) v[q]=(M.dep[k][q]&&!p[q])?1:0;
+    pres.push(p); runs.push(r); vac.push(v);
+  }
+  return {K,eff,pres,runs,vac};
+}
+function surfaces(M,A){
+  const N=M.N,nx=M.nx,out=[];
+  const alive=(k,z,i)=> k>=N ? true : A.eff[k+1][i]>=z-1e-6;
+  for(const e of M.events){
+    const mask=new Uint8Array(nx), marine=new Uint8Array(nx);
+    for(let i=0;i<nx;i++){ const z=M.tops[e.k][i]; if(A.eff[e.k][i]>=z-1e-6){ const m=M.x[i]>=M.xs[e.k]; if(m){mask[i]=1;marine[i]=1;} else if((e.type==='MRS'||e.type==='MFS')&&A.pres[e.k][i]) mask[i]=1; } }
+    out.push({type:e.type,k:e.k,mask,marine,z:M.tops[e.k]});
+  }
+  // subaerial unconformity: one per fall episode
+  const ev=M.events;
+  for(let a=0;a<ev.length;a++){ if(ev[a].type!=='BSFR')continue; const c=ev.slice(a+1).find(q=>q.type==='CC'); if(!c)continue;
+    const kB=ev[a].k,kC=c.k, mask=new Uint8Array(nx), r1=new Int16Array(nx), r2=new Int16Array(nx), z=M.tops[kC];
+    for(let i=0;i<nx;i++){ if(M.x[i]>=M.xs[kC])continue; if(!alive(kC,z[i],i))continue;
+      let lo=kC; while(lo>=1&&!A.pres[lo][i])lo--; let hi=kC+1; while(hi<=N&&!A.pres[hi][i])hi++;
+      if(hi-1-lo<2||lo<1)continue; mask[i]=1; r1[i]=lo; r2[i]=hi-1; }
+    out.push({type:'SU',kB,kC,mask,r1,r2,z});
+  }
+  // wave ravinement: latest surviving cut in each column
+  const wz=new Float64Array(nx).fill(NaN), wt=new Float64Array(nx).fill(NaN); let any=false;
+  for(let k=1;k<=N;k++){ if(M.phase[k]!=='T')continue; for(let i=0;i<nx;i++){ const z=M.cutZ[k][i]; if(isNaN(z))continue; if(alive(k,z,i)){wz[i]=z;wt[i]=k-1+M.cutT[k][i];any=true;} } }
+  if(any){ const mask=new Uint8Array(nx); for(let i=0;i<nx;i++)mask[i]=isNaN(wz[i])?0:1; out.push({type:'WRS',mask,z:wz,t:wt}); }
+  return out;
+}
+function compute(){ M=runModel(st.P); FIN=analyse(M,M.N); SF=surfaces(M,FIN); }
+
+/* ---------- drawing ---------- */
+function readCss(){ const s=getComputedStyle(document.documentElement); for(const k of ['bg','panel','ink','muted','rule','accent','fluvial','shore','offshore','substrate','sea','su','bsfr','cc','mrs','mfs','wrs','good','bad']) css[k]=s.getPropertyValue('--'+k).trim(); }
+const surfCol=t=>css[t.toLowerCase()];
+function ageCol(k,N){ const stops=[[38,52,130],[34,140,150],[120,190,110],[245,214,90]], f=Math.max(0,Math.min(1,(k-1)/(N-1)))*(stops.length-1), a=Math.floor(Math.min(f,stops.length-1.001)), u=f-a, c=stops[a].map((v,j)=>Math.round(v+(stops[a+1][j]-v)*u)); return `rgb(${c[0]},${c[1]},${c[2]})`; }
+function layout(){
+  const W=cv.clientWidth, N=M.N, left=50, strip=W>900?178:(W>620?124:0), right=strip?strip+14:14;
+  const pw=W-left-right, secTop=26, secH=Math.round(Math.max(190,Math.min(310,pw*0.30)));
+  const rowH=Math.max(8,Math.min(12.5,Math.round(pw*0.36/N*2)/2)), whTop=secTop+secH+50, whH=rowH*N, H=whTop+whH+58;
+  let zTop=-1e9,zBot=1e9; for(let k=0;k<=N;k++){zTop=Math.max(zTop,M.sl[k]);} zTop+=7; zTop=Math.max(zTop,M.tops[N][Math.round(8/M.dx)]+2);
+  for(let i=0;i<M.nx;i++) zBot=Math.min(zBot,M.tops[N][i]); zBot=Math.max(zBot,-64)-3;
+  G={W,H,N,left,pw,strip,secTop,secH,rowH,whTop,whH,zTop,zBot,
+    X:x=>left+x/M.L*pw, Y:z=>secTop+(zTop-z)/(zTop-zBot)*secH, T:t=>whTop+whH-t*rowH,
+    invX:px=>(px-left)/pw*M.L, invT:py=>(whTop+whH-py)/rowH};
+  const dpr=window.devicePixelRatio||1; cv.style.height=H+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function txt(s,x,y,o={}){ ctx.font=(o.w||500)+' '+(o.s||12)+'px Inter,system-ui,sans-serif'; ctx.fillStyle=o.c||css.muted; ctx.textAlign=o.a||'left'; ctx.textBaseline=o.b||'alphabetic'; ctx.fillText(s,x,y); }
+function tagTxt(s,x,y,col,a){ ctx.font='700 11px Inter,system-ui,sans-serif'; const w=ctx.measureText(s).width+8, x0=a==='right'?x-w:x; ctx.fillStyle=css.panel; ctx.globalAlpha=.92; ctx.fillRect(x0,y-8,w,16); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(s,x0+4,y+.5); }
+function maskLine(mask,zf,col,o={}){ // polyline over masked columns, with a halo so it reads on any fill
+  const {X,Y}=G; const pass=(w,c,dash)=>{ ctx.beginPath(); let on=false; for(let i=0;i<M.nx;i++){ if(mask[i]&&(!o.only||o.only[i])){ const px=X(M.x[i]),py=Y(zf(i)); if(!on){ctx.moveTo(px,py);on=true;} else ctx.lineTo(px,py);} else on=false; } ctx.lineWidth=w; ctx.strokeStyle=c; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
+  pass((o.w||2.6)+2.4,css.panel); pass(o.w||2.6,col,o.dash);
+}
+function drawSection(A,K,hi){
+  const {X,Y,left,pw,secTop,secH,zBot}=G, nx=M.nx, x=M.x, e=A.eff;
+  ctx.save(); ctx.beginPath(); ctx.rect(left,secTop,pw,secH); ctx.clip();
+  ctx.fillStyle=css.panel; ctx.fillRect(left,secTop,pw,secH);
+  // older strata below the model
+  ctx.beginPath(); ctx.moveTo(X(0),Y(e[0][0])); for(let i=1;i<nx;i++)ctx.lineTo(X(x[i]),Y(e[0][i])); ctx.lineTo(X(M.L),Y(zBot-5)); ctx.lineTo(X(0),Y(zBot-5)); ctx.closePath(); ctx.fillStyle=css.substrate; ctx.fill();
+  const envCol=[null,css.fluvial,css.shore,css.offshore];
+  for(let k=1;k<=K;k++){
+    for(let en=1;en<=3;en++){
+      ctx.beginPath(); let any=false;
+      for(let i=0;i<nx-1;i++){ if(M.env[k][i]!==en)continue; const a=e[k][i]-e[k-1][i], b=e[k][i+1]-e[k-1][i+1]; if(a<=1e-4&&b<=1e-4)continue; any=true;
+        ctx.moveTo(X(x[i]),Y(e[k][i])); ctx.lineTo(X(x[i+1]),Y(e[k][i+1])); ctx.lineTo(X(x[i+1]),Y(e[k-1][i+1])); ctx.lineTo(X(x[i]),Y(e[k-1][i])); ctx.closePath(); }
+      if(!any)continue; const c=st.colorBy==='age'?ageCol(k,M.N):envCol[en]; ctx.fillStyle=c; ctx.strokeStyle=c; ctx.lineWidth=.7; ctx.fill(); ctx.stroke();
+    }
+  }
+  // time lines
+  ctx.strokeStyle=css.ink; ctx.globalAlpha=.42; ctx.lineWidth=.8;
+  for(let k=1;k<=K;k++){ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(e[k][i]-e[k-1][i]>M.eps*.5){ if(!on){ctx.moveTo(X(x[i]),Y(e[k][i]));on=true;} else ctx.lineTo(X(x[i]),Y(e[k][i])); } else on=false; } ctx.stroke(); }
+  ctx.globalAlpha=1;
+  // sea
+  const s=M.sl[K]; ctx.beginPath(); let on=false,first=0;
+  for(let i=0;i<nx;i++){ if(e[K][i]<s){ if(!on){on=true;first=i;ctx.moveTo(X(x[i]),Y(s));} } }
+  if(on){ ctx.lineTo(X(M.L),Y(s)); for(let i=nx-1;i>=first;i--) ctx.lineTo(X(x[i]),Y(Math.min(e[K][i],s))); ctx.closePath(); ctx.fillStyle=css.sea; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(X(x[first]),Y(s)); ctx.lineTo(X(M.L),Y(s)); ctx.strokeStyle=css.mrs; ctx.globalAlpha=.6; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1; }
+  // highlighted layer
+  if(hi&&hi>=1&&hi<=K){ ctx.beginPath(); let any=false;
+    for(let i=0;i<nx-1;i++){ const a=e[hi][i]-e[hi-1][i], b=e[hi][i+1]-e[hi-1][i+1]; if(a<=1e-4&&b<=1e-4)continue; any=true; ctx.moveTo(X(x[i]),Y(e[hi][i])); ctx.lineTo(X(x[i+1]),Y(e[hi][i+1])); ctx.lineTo(X(x[i+1]),Y(e[hi-1][i+1])); ctx.lineTo(X(x[i]),Y(e[hi-1][i])); ctx.closePath(); }
+    if(any){ ctx.fillStyle=css.accent; ctx.globalAlpha=.55; ctx.fill(); ctx.globalAlpha=1; }
+    for(const [a,b] of (A.runs[hi]||[])){ ctx.beginPath(); for(let i=a;i<=b;i++){ const px=X(x[i]),py=Y(e[hi][i]); i===a?ctx.moveTo(px,py):ctx.lineTo(px,py);} ctx.lineWidth=2.4; ctx.strokeStyle=css.accent; ctx.stroke(); }
+  }
+  ctx.restore();
+  // frame and axes
+  ctx.strokeStyle=css.rule; ctx.lineWidth=1; ctx.strokeRect(left+.5,secTop+.5,pw-1,secH-1);
+  txt('Landward',left+6,secTop-9,{w:600}); txt('Basinward',left+pw-6,secTop-9,{w:600,a:'right'}); txt('Cross-section: where the rock is',left+pw/2,secTop-9,{a:'center',w:600,c:css.ink});
+  const zr=G.zTop-G.zBot, stp=zr>70?20:10; for(let z=Math.ceil(G.zBot/stp)*stp;z<=G.zTop;z+=stp){ txt(z+' m',left-6,Y(z),{a:'right',b:'middle',s:11}); }
+}
+function drawSurfSection(list){
+  ctx.save(); ctx.beginPath(); ctx.rect(G.left,G.secTop,G.pw,G.secH); ctx.clip();
+  for(const sf of list){ const col=surfCol(sf.type);
+    if(sf.type==='SU') maskLine(sf.mask,i=>sf.z[i],col,{w:2.8});
+    else if(sf.type==='WRS') maskLine(sf.mask,i=>sf.z[i],col,{dash:[6,4]});
+    else { maskLine(sf.mask,i=>sf.z[i],col,{only:sf.marine}); if(sf.type==='MRS'||sf.type==='MFS'){ const land=sf.mask.map((v,i)=>v&&!sf.marine[i]?1:0); maskLine(land,i=>sf.z[i],col,{dash:[2,4],w:2}); } }
+  }
+  ctx.restore();
+}
+function hatch(x0,y0,w,h,col){ ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,w,h); ctx.clip(); ctx.strokeStyle=col; ctx.lineWidth=1; ctx.beginPath(); for(let d=-h;d<w+h;d+=5){ ctx.moveTo(x0+d,y0+h); ctx.lineTo(x0+d+h,y0);} ctx.stroke(); ctx.restore(); }
+function drawWheeler(A,K,o={}){
+  const {X,T,left,pw,whTop,whH,rowH,N}=G, nx=M.nx, x=M.x, hw=M.dx/2;
+  ctx.fillStyle=css.panel; ctx.fillRect(left,whTop,pw,whH);
+  const envCol=[null,css.fluvial,css.shore,css.offshore];
+  const rows=o.rows||null;
+  for(let k=1;k<=K;k++){ if(rows&&!rows.has(k))continue; const y=T(k);
+    for(const [a,b] of A.runs[k]){ let i=a; while(i<=b){ let j=i; const en=M.env[k][i]; while(j<=b&&M.env[k][j]===en)j++; ctx.fillStyle=envCol[en]; ctx.fillRect(X(x[i])-hw*pw/M.L, y+.5, (x[j-1]-x[i]+M.dx)*pw/M.L, rowH-1); i=j; } }
+    if(o.vac!==false){ let i=0; while(i<nx){ if(A.vac[k][i]){ let j=i; while(j<nx&&A.vac[k][j])j++; if(j-i>=3) hatch(X(x[i]),y+.5,(x[j-1]-x[i])*pw/M.L,rowH-1,css.muted); i=j; } else i++; } }
+  }
+  ctx.strokeStyle=css.rule; ctx.lineWidth=1; ctx.globalAlpha=.6; ctx.beginPath(); for(let k=0;k<=N;k+=5){ ctx.moveTo(left,T(k)+.5); ctx.lineTo(left+pw,T(k)+.5);} ctx.stroke(); ctx.globalAlpha=1;
+  ctx.strokeRect(left+.5,whTop+.5,pw-1,whH-1);
+  for(let k=0;k<=N;k+=5) txt(String(k),left-6,T(k),{a:'right',b:'middle',s:11});
+  ctx.save(); ctx.translate(13,whTop+whH/2); ctx.rotate(-Math.PI/2); txt('Time step',0,0,{a:'center',w:600}); ctx.restore();
+  for(let d=0;d<=M.L;d+=10){ txt(String(d),X(d),whTop-8,{a:'center',s:11}); ctx.beginPath(); ctx.moveTo(X(d)+.5,whTop-4); ctx.lineTo(X(d)+.5,whTop); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(d)+.5,G.secTop+G.secH); ctx.lineTo(X(d)+.5,G.secTop+G.secH+4); ctx.stroke(); }
+  txt('Distance (km)',left+pw/2,whTop-26,{a:'center',w:600});
+  txt('Wheeler diagram: when it was laid down',left+pw/2,whTop+whH+18,{a:'center',w:600,c:css.ink});
+  // legend
+  let lx=left, ly=whTop+whH+34; const sw=(c,l,h)=>{ if(h){ctx.strokeStyle=css.rule;ctx.strokeRect(lx+.5,ly-9.5,16,11); if(h==='v')hatch(lx,ly-10,17,12,css.muted);} else {ctx.fillStyle=c;ctx.fillRect(lx,ly-10,17,12);} txt(l,lx+22,ly,{s:11.5}); lx+=ctx.measureText(l).width+40; };
+  if(st.colorBy==='facies'||true){ sw(css.fluvial,'coastal plain and river'); sw(css.shore,'shoreface'); sw(css.offshore,'offshore mud'); }
+  if(G.W>700){ sw(null,'nothing laid down','n'); sw(null,'laid down, later eroded','v'); }
+}
+function drawTraj(K){ const {X,T}=G; const p=(w,c)=>{ ctx.beginPath(); for(let k=0;k<=K;k++){ const px=X(M.xs[k]),py=T(k); k?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; p(4.6,css.panel); p(2.2,css.ink);
+  if(K>=3){ const k=Math.min(K,4); tagTxt('shoreline',X(M.xs[k])+8,T(k)-G.rowH*.5,css.ink); } }
+function drawSurfWheeler(list){
+  const {X,T,rowH,pw}=G, nx=M.nx, x=M.x;
+  for(const sf of list){ const col=surfCol(sf.type);
+    if(sf.type==='SU'){
+      ctx.fillStyle=col; ctx.globalAlpha=.16; let xa=null,xb=null,ymid=0,n=0;
+      for(let i=0;i<nx;i++){ if(!sf.mask[i])continue; const y1=T(sf.r2[i]), y0=T(sf.r1[i]); ctx.fillRect(X(x[i])-M.dx*pw/M.L/2,y1,M.dx*pw/M.L+.6,y0-y1); if(xa===null)xa=x[i]; xb=x[i]; ymid+=(y0+y1)/2; n++; }
+      ctx.globalAlpha=1;
+      const edge=(f)=>{ const pass=(w,c)=>{ ctx.beginPath(); let on=false,py0=0; for(let i=0;i<nx;i++){ if(sf.mask[i]){ const px=X(x[i]),py=T(f(i)); if(!on){ctx.moveTo(px,py);on=true;} else { if(py!==py0)ctx.lineTo(px,py0); ctx.lineTo(px,py);} py0=py; } else on=false; } ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; pass(4.4,css.panel); pass(2.2,col); };
+      edge(i=>sf.r2[i]); edge(i=>sf.r1[i]);
+      if(n) tagTxt('SU (gap)',X((xa+xb)/2)-26,ymid/n,col);
+    } else if(sf.type==='WRS'){
+      const pass=(w,c,d)=>{ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(sf.mask[i]){ const px=X(x[i]),py=T(sf.t[i]); if(!on){ctx.moveTo(px,py);on=true;} else ctx.lineTo(px,py);} else on=false; } ctx.lineWidth=w; ctx.strokeStyle=c; ctx.setLineDash(d||[]); ctx.stroke(); ctx.setLineDash([]); };
+      pass(5,css.panel); pass(2.6,col,[6,4]); let li=-1; for(let i=nx-1;i>=0;i--) if(sf.mask[i]){li=i;break;} if(li>=0) tagTxt('WRS',X(x[li])+6,T(sf.t[li])+2,col);
+    } else {
+      const y=T(sf.k); const seg=(mask,dash,w)=>{ const pass=(ww,c,d)=>{ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(mask[i]){ if(!on){ctx.moveTo(X(x[i]),y);on=true;} else ctx.lineTo(X(x[i]),y);} else on=false; } ctx.lineWidth=ww; ctx.strokeStyle=c; ctx.setLineDash(d||[]); ctx.stroke(); ctx.setLineDash([]); }; pass(w+2.4,css.panel); pass(w,col,dash); };
+      seg(sf.marine,null,2.6); if(sf.type==='MRS'||sf.type==='MFS'){ const land=sf.mask.map((v,i)=>v&&!sf.marine[i]?1:0); seg(land,[2,4],2); }
+      let li=-1; for(let i=nx-1;i>=0;i--) if(sf.mask[i]){li=i;break;}
+      if(li>=0){ const same=list.filter(q=>q.k===sf.k&&q.type!=='SU'&&q.type!=='WRS'); const idx=same.indexOf(sf); tagTxt(sf.type,Math.min(X(x[li])+6,G.left+G.pw-34-idx*40)+idx*40,y-9,col); }
+    }
+  }
+}
+function drawStrip(K,showEvents){
+  if(!G.strip)return; const {T,left,pw,whTop,whH,strip,N}=G, x0=left+pw+14, bw=10, cx0=x0+bw+10, cw=strip-bw-16;
+  let mn=1e9,mx=-1e9; for(let k=0;k<=N;k++){mn=Math.min(mn,M.sl[k]);mx=Math.max(mx,M.sl[k]);} const pad=(mx-mn)*.08+.5; mn-=pad; mx+=pad; const SX=v=>cx0+(v-mn)/(mx-mn)*cw;
+  const pc={NR:'#C99A1E',FR:'#C2273A',T:'#1565C0'};
+  for(let k=1;k<=K;k++){ ctx.fillStyle=pc[M.phase[k]]; ctx.fillRect(x0,T(k),bw,G.rowH-.6); }
+  ctx.strokeStyle=css.rule; ctx.lineWidth=1; ctx.strokeRect(cx0+.5,whTop+.5,cw-1,whH-1);
+  ctx.beginPath(); for(let q=0;q<=K*8;q++){ const t=q/8, px=SX(M.rsl(t/N)), py=T(t); q?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.lineWidth=2.2; ctx.strokeStyle=css.ink; ctx.stroke();
+  if(K<=N){ ctx.beginPath(); ctx.arc(SX(M.sl[K]),T(K),4,0,7); ctx.fillStyle=css.accent; ctx.fill(); }
+  txt('Base level at the shoreline',x0+strip/2-4,whTop-26,{a:'center',w:600}); txt('fall',cx0+3,whTop-8,{s:11}); txt('rise',cx0+cw-3,whTop-8,{s:11,a:'right'});
+  // phase legend
+  let ly=whTop+whH+18; const lg=(c,l,xx)=>{ctx.fillStyle=c;ctx.fillRect(xx,ly-9,10,10);txt(l,xx+14,ly,{s:11});};
+  lg(pc.NR,'NR',x0); lg(pc.FR,'FR',x0+44); lg(pc.T,'T',x0+88);
+  if(G.strip>150){ txt('NR, FR: normal, forced regression',x0,ly+16,{s:10}); txt('T: transgression',x0,ly+29,{s:10}); }
+  if(showEvents){ for(const sf of showEvents){ if(sf.k==null)continue; const y=T(sf.k); ctx.beginPath(); ctx.moveTo(cx0,y); ctx.lineTo(cx0+cw,y); ctx.strokeStyle=surfCol(sf.type); ctx.lineWidth=1.4; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]); } }
+}
+function guides(k,A){ // vertical projection of a layer's limits from the section to its row
+  const {X,T,secTop,secH,rowH}=G; ctx.save(); ctx.strokeStyle=css.accent; ctx.lineWidth=1.3; ctx.setLineDash([4,4]);
+  for(const [a,b] of A.runs[k]||[]){ for(const i of [a,b]){ const px=X(M.x[i]); ctx.beginPath(); ctx.moveTo(px,G.Y(A.eff[k][i])); ctx.lineTo(px,T(k)+rowH); ctx.stroke(); } }
+  ctx.restore();
+}
+function visibleSurfs(){ if(st.tab==='surfaces'&&st.quiz) return SF.filter(s=>st.quiz.done.includes(s.type)); if(st.tab==='surfaces'||st.tab==='experiment') return SF.filter(s=>st.show[s.type]); return []; }
+function draw(){
+  if(!M)return; layout(); ctx.clearRect(0,0,G.W,G.H);
+  const {X,T,rowH,left,pw}=G;
+  if(st.tab==='watch'){
+    const A=st.K===M.N?FIN:analyse(M,st.K); drawSection(A,st.K,st.hoverK||(st.K<M.N&&st.K>0?st.K:null)); drawWheeler(A,st.K);
+    if(st.K>0&&st.K<M.N) guides(st.K,A); else if(st.hoverK) guides(st.hoverK,A);
+    drawTraj(st.K); drawStrip(st.K);
+  } else if(st.tab==='build'){
+    const b=st.build, k=b.targets[b.idx]; drawSection(FIN,M.N,b.all?st.hoverK:k);
+    const rows=new Set(b.all?Array.from({length:M.N},(_,i)=>i+1):b.done); drawWheeler(FIN,M.N,{rows,vac:b.all});
+    if(!b.all){ const y=T(k); ctx.fillStyle=css.accent; ctx.globalAlpha=.10; ctx.fillRect(left,y,pw,rowH); ctx.globalAlpha=1;
+      txt('step '+k,left+pw-6,y+rowH/2,{a:'right',b:'middle',s:11,w:700,c:css.accent});
+      if(!b.solved){ const xa=X(b.a), xb=X(b.b); ctx.save(); ctx.strokeStyle=css.accent; ctx.setLineDash([4,4]); ctx.lineWidth=1.2; for(const px of [xa,xb]){ ctx.beginPath(); ctx.moveTo(px,G.secTop); ctx.lineTo(px,y+rowH); ctx.stroke(); } ctx.restore();
+        ctx.fillStyle=css.accent; ctx.globalAlpha=.75; ctx.fillRect(xa,y-1,xb-xa,rowH+2); ctx.globalAlpha=1;
+        for(const px of [xa,xb]){ ctx.beginPath(); ctx.arc(px,y+rowH/2,9,0,7); ctx.fillStyle=css.panel; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=css.accent; ctx.stroke(); } }
+      else guides(k,FIN);
+    } else { drawTraj(M.N); if(st.hoverK) guides(st.hoverK,FIN); }
+    drawStrip(M.N);
+  } else {
+    const vs=visibleSurfs(); drawSection(FIN,M.N,st.hoverK); drawSurfSection(vs); drawWheeler(FIN,M.N); drawTraj(M.N); drawSurfWheeler(vs); drawStrip(M.N,vs);
+    if(st.quiz&&st.quiz.mark){ const m=st.quiz.mark; ctx.beginPath(); ctx.arc(m.px,m.py,7,0,7); ctx.lineWidth=3; ctx.strokeStyle=m.ok?css.good:css.bad; ctx.stroke(); }
+  }
+}
+
+/* ---------- text ---------- */
+const LEAD={
+ watch:'A cross-section shows <b>where</b> the rock is. A Wheeler diagram shows <b>when</b> it was laid down. Both share the distance axis; only the vertical axis changes, from elevation to time. Each layer becomes a flat bar as wide as the layer, and every stretch of time that left no rock stays empty.',
+ build:'Now you build it. Take one time line, find where its layer <b>begins and ends</b> in the section, and project those two points straight down into that layer\'s time row. Drag the two handles, then check.',
+ surfaces:'Every surface you placed on a section has a fixed place in time. Four of them are <b>events at the shoreline</b> and plot as horizontal time lines. Two are <b>diachronous</b>: one is an area, one is a sloping line. Read them from the turns of the shoreline path and of the base-level curve.',
+ experiment:'The same model, with two controls. Change one thing at a time and predict the Wheeler diagram <b>before</b> you move the slider.'
+};
+const NOTES={
+ watch:['The black line on the Wheeler diagram is the shoreline through time. It is the same line as the boundary between coastal plain and shoreface.',
+        'During the fall, nothing is laid down landward of the shoreline. That empty wedge keeps widening basinward.',
+        'Hatched cells are record that existed and was removed later. Step back in time and you can watch it disappear.',
+        'Switch the section to <b>Age</b>. The lowest wedges are far from the oldest. Age comes from what rests on what, never from elevation.'],
+ build:['A layer that pinches out landward against older rock ends in <b>onlap</b>.',
+        'A layer that thins out basinward onto the older sea floor ends in <b>downlap</b>.',
+        'A layer cut off at the top by a younger surface is <b>truncated</b>: its bar is shorter than the layer once was.',
+        'Height in the section tells you nothing about the row. Only the order of the time lines does.'],
+ surfaces:['Onset of fall and end of fall come from the <b>base-level curve</b> on the right.',
+        'End of regression and end of transgression come from the <b>turns of the shoreline path</b>.',
+        'Where two surfaces merge in the section, name it after the younger one.',
+        'Hover a row of the Wheeler diagram to light up its layer in the section.'],
+ experiment:['Set the fall to zero. Which surfaces disappear, and is there still a cycle of regression and transgression?',
+        'Double the supply. Does the shoreline still retreat? What happens to the maximum flooding surface?',
+        'Halve the supply with the full fall. How does the gap of the subaerial unconformity change, and how far landward does the transgression reach?',
+        'The model has no tectonic control. A change in subsidence rate would move base level in the same way as eustasy: the diagram cannot tell them apart.']
+};
+function sayWatch(){
+  const k=st.K, N=M.N; $('#steplab').textContent='Step '+k+' of '+N; $('#time').value=k;
+  let h; if(k===0) h='<span class="tag Z">Start</span>A bare ramp dipping to the right. Press play, or step forward one layer at a time.';
+  else { const p=M.phase[k], d=M.xs[k]-M.xs[k-1], r=M.sl[k]-M.sl[k-1];
+    const body={NR:'Base level rises '+r.toFixed(1)+' m and supply keeps up. The topset aggrades, the shoreline moves '+Math.abs(d).toFixed(1)+' km basinward, and the bar on the Wheeler diagram reaches landward by onlap.',
+      FR:'Base level falls '+Math.abs(r).toFixed(1)+' m. No topset forms: the new layer sits lower and '+d.toFixed(1)+' km further basinward, and the land behind it is exposed. Its bar starts at the shoreline.',
+      T:'Base level rises '+r.toFixed(1)+' m, faster than supply can fill. The shoreline retreats '+Math.abs(d).toFixed(1)+' km, waves cut into what lies beneath, and the outer shelf receives almost nothing.'}[p];
+    h='<span class="tag '+p+'">'+NAMES[p]+'</span>'+body; if(k===N) h+=' <b>The run is complete.</b> Hover any row to find its layer.'; }
+  $('#say').innerHTML=h; $('#play').textContent=st.play?'Pause':(k===N?'Play from the start':'Play');
+}
+function setTab(t){
+  st.tab=t; st.hoverK=null; st.play=false;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('#ctl [data-for]').forEach(d=>d.hidden=d.dataset.for!==t);
+  $('#lead').innerHTML=LEAD[t]; $('#notes').innerHTML=NOTES[t].map(s=>'<li>'+s+'</li>').join('');
+  if(t!=='experiment'&&(st.P.supply!==1||st.P.amp!==20)){ st.P={supply:1,amp:20}; compute(); }
+  if(t==='watch'){ st.K=M.N; sayWatch(); }
+  if(t==='build') initBuild();
+  if(t==='surfaces'){ st.quiz=null; renderChips(); surfRule(null); $('#qstart').hidden=false; $('#qskip').hidden=true; $('#qnext').hidden=true; $('#qscore').textContent=''; }
+  if(t==='experiment') saySummary();
+  draw();
+}
+
+/* ---------- build ---------- */
+function initBuild(){
+  const want={NR:[3,16,28],FR:[9,12],T:[20,22]}, t=[];
+  const single=k=>FIN.runs[k].length>=1;
+  for(const k of [3,9,12,16,20,22,28]) if(k<=M.N&&single(k)) t.push(k);
+  st.build={targets:t,idx:0,done:[],a:22,b:46,tries:0,solved:false,all:false,score:0}; showBuild();
+}
+function truth(k){ let best=FIN.runs[k][0]; for(const r of FIN.runs[k]) if(r[1]-r[0]>best[1]-best[0]) best=r; return best; }
+function showBuild(){
+  const b=st.build; if(b.all){ $('#bhead').textContent='Your Wheeler diagram'; $('#btask').innerHTML='All 30 rows are filled in. The black line is the shoreline. The blank areas are time with no rock: either nothing was laid down, or it was laid down and later eroded (hatched).'; $('#bcheck').disabled=true; $('#bshow').disabled=true; $('#bnext').disabled=true; return; }
+  const k=b.targets[b.idx]; $('#bhead').textContent='Layer '+(b.idx+1)+' of '+b.targets.length;
+  $('#btask').innerHTML='The highlighted layer was laid down at <b>step '+k+'</b>. Drag the two handles in row '+k+' to where this layer begins and ends.';
+  $('#bcheck').disabled=b.solved; $('#bshow').disabled=b.solved; $('#bnext').disabled=!b.solved; $('#bnext').textContent=b.idx===b.targets.length-1?'Complete the diagram':'Next layer';
+}
+function endText(k,r){
+  const [a,b]=r, xa=M.x[a], xb=M.x[b], p=M.phase[k]; let L,R;
+  const depL=a>0&&M.dep[k][Math.max(0,a-8)];
+  if(p==='FR') L='Landward end at km '+xa.toFixed(0)+': base level is falling, so there is no topset. The layer starts at the shoreline (offlap).';
+  else if(depL) L='Landward end at km '+xa.toFixed(0)+': the layer once reached further landward and was <b>truncated</b> by later erosion.';
+  else L='Landward end at km '+xa.toFixed(0)+': <b>onlap</b> against older topography.';
+  R=M.env[k][b]===1?'Basinward end at km '+xb.toFixed(0)+': the layer ends at the shoreline of that step.':'Basinward end at km '+xb.toFixed(0)+': <b>downlap</b> onto the older sea floor.';
+  let extra=FIN.runs[k].length>1?' This step also left a second, separate body of sediment; it is drawn in for you.':'';
+  return L+' '+R+extra;
+}
+function checkBuild(reveal){
+  const b=st.build, k=b.targets[b.idx], r=truth(k), xa=M.x[r[0]], xb=M.x[r[1]], tol=3.5;
+  const lo=Math.min(b.a,b.b), hi=Math.max(b.a,b.b), okA=Math.abs(lo-xa)<=tol, okB=Math.abs(hi-xb)<=tol;
+  if(reveal||(okA&&okB)){ b.solved=true; b.done.push(k); if(!reveal&&b.tries===0)b.score++;
+    $('#bsay').innerHTML=(reveal?'':'<span class="ok">Correct.</span> ')+endText(k,r); }
+  else { b.tries++; const hint=e=>e?'<span class="ok">right</span>':'<span class="no">not yet</span>';
+    $('#bsay').innerHTML='Landward end: '+hint(okA)+'. Basinward end: '+hint(okB)+'. Follow the highlighted layer to the point where its thickness reaches zero, then drop straight down.'; }
+  showBuild(); draw();
+}
+function nextBuild(){ const b=st.build; if(b.idx===b.targets.length-1){ b.all=true; $('#bsay').innerHTML='You placed '+b.score+' of '+b.targets.length+' layers at the first attempt.'; } else { b.idx++; b.solved=false; b.tries=0; const r=truth(b.targets[b.idx]); b.a=Math.max(4,M.x[r[0]]-14+ (b.idx%2)*20); b.b=Math.min(96,b.a+22); $('#bsay').innerHTML=''; } showBuild(); draw(); }
+
+/* ---------- surfaces ---------- */
+function present(){ return ORDER.filter(t=>SF.some(s=>s.type===t)); }
+function renderChips(){ const c=$('#chips'); c.innerHTML=''; for(const t of present()){ const b=document.createElement('button'); b.className='chip'; b.id='chip-'+t; b.style.color=surfCol(t); b.setAttribute('aria-pressed',st.show[t]); b.innerHTML='<i></i><span style="color:var(--ink)">'+t+'</span>'; b.title=SURF_INFO[t].name; b.onclick=()=>{ if(st.quiz)return; st.show[t]=!st.show[t]; b.setAttribute('aria-pressed',st.show[t]); surfRule(st.show[t]?t:null); draw(); }; c.appendChild(b); } c.hidden=!!st.quiz; }
+function surfRule(t,pre){ $('#srule').innerHTML=(pre||'')+(t?'<b>'+t+' · '+SURF_INFO[t].name+'.</b> '+SURF_INFO[t].rule:(pre?'':'Tap a surface to switch it on or off. Each one is drawn in the section and in the Wheeler diagram at the same time.')); }
+function quizStart(){ const types=['MFS','MRS','SU','CC','BSFR','WRS'].filter(t=>SF.some(s=>s.type===t)); st.quiz={types,idx:0,done:[],score:0,answered:false,mark:null,tries:0}; renderChips(); $('#qstart').hidden=true; quizAsk(); draw(); }
+function quizAsk(){ const q=st.quiz, t=q.types[q.idx]; q.answered=false; q.mark=null; q.tries=0; $('#qskip').hidden=false; $('#qnext').hidden=true; $('#qscore').textContent=(q.idx+1)+' / '+q.types.length;
+  $('#srule').innerHTML='<b>Click on the Wheeler diagram:</b> where is the '+SURF_INFO[t].name.toLowerCase()+' ('+t+')? Use the shoreline path and the base-level curve.'; }
+function quizHit(t,xkm,tt){ const sfs=SF.filter(s=>s.type===t); for(const sf of sfs){ const i=Math.max(0,Math.min(M.nx-1,Math.round(xkm/M.dx)));
+    if(t==='SU'){ for(let j=Math.max(0,i-6);j<=Math.min(M.nx-1,i+6);j++) if(sf.mask[j]&&tt>=sf.r1[j]-.4&&tt<=sf.r2[j]+.4) return true; }
+    else if(t==='WRS'){ for(let j=Math.max(0,i-14);j<=Math.min(M.nx-1,i+14);j++) if(sf.mask[j]&&Math.abs(tt-sf.t[j])<=1.3) return true; }
+    else if(Math.abs(tt-sf.k)<=0.9) return true; } return false; }
+function quizClick(px,py){ const q=st.quiz; if(!q||q.answered)return; const {left,pw,whTop,whH}=G; if(px<left||px>left+pw||py<whTop||py>whTop+whH)return;
+  const t=q.types[q.idx], ok=quizHit(t,G.invX(px),G.invT(py)); q.mark={px,py,ok};
+  if(ok){ if(q.tries===0)q.score++; quizReveal('<span class="ok">Correct.</span> '); }
+  else { q.tries++; if(q.tries>=2) quizReveal('<span class="no">Here it is.</span> '); else $('#srule').innerHTML='<span class="no">Not there.</span> One more try: where is the '+SURF_INFO[t].name.toLowerCase()+' ('+t+')?'; }
+  draw(); }
+function quizReveal(pre){ const q=st.quiz, t=q.types[q.idx]; q.answered=true; q.done.push(t); surfRule(t,pre); $('#qskip').hidden=true; $('#qnext').hidden=false; $('#qnext').textContent=q.idx===q.types.length-1?'Finish':'Next surface'; draw(); }
+function quizNext(){ const q=st.quiz; if(q.idx===q.types.length-1){ const s=q.score,n=q.types.length; st.quiz=null; for(const t of ORDER)st.show[t]=true; renderChips(); $('#qnext').hidden=true; $('#qstart').hidden=false; $('#qstart').textContent='Test yourself again'; $('#qscore').textContent=''; surfRule(null,'<b>'+s+' of '+n+' at the first attempt.</b> '); } else { q.idx++; quizAsk(); } draw(); }
+
+/* ---------- experiment ---------- */
+function saySummary(){ $('#ampo').textContent=st.P.amp+' m'; $('#supo').textContent='× '+st.P.supply.toFixed(1); $('#amp').value=st.P.amp; $('#sup').value=st.P.supply;
+  const have=present(), miss=ORDER.filter(t=>!have.includes(t)); let mn=1e9,mx=-1e9; for(const v of M.xs){mn=Math.min(mn,v);mx=Math.max(mx,v);}
+  const ph=[]; for(let k=1;k<=M.N;k++){ if(!ph.length||ph[ph.length-1]!==M.phase[k]) ph.push(M.phase[k]); }
+  $('#xsay').innerHTML='<b>This run:</b> '+ph.map(p=>NAMES[p].toLowerCase()).join(' → ')+'. Surfaces present: '+(have.join(', ')||'none')+(miss.length?'. <span class="no">Absent: '+miss.join(', ')+'</span>':'')+'. The shoreline ranges over '+(mx-mn).toFixed(0)+' km.'; }
+
+/* ---------- events ---------- */
+let timer=null;
+function tick(){ if(!st.play)return; if(st.K>=M.N){ st.play=false; sayWatch(); return; } st.K++; sayWatch(); draw(); timer=setTimeout(tick,st.K>=M.N?0:780); }
+$('#play').onclick=()=>{ if(st.play){ st.play=false; clearTimeout(timer); sayWatch(); return; } if(st.K>=M.N) st.K=0; st.play=true; sayWatch(); draw(); timer=setTimeout(tick,500); };
+$('#time').oninput=e=>{ st.play=false; clearTimeout(timer); st.K=+e.target.value; sayWatch(); draw(); };
+$('#prev').onclick=()=>{ st.play=false; clearTimeout(timer); st.K=Math.max(0,st.K-1); sayWatch(); draw(); };
+$('#next').onclick=()=>{ st.play=false; clearTimeout(timer); st.K=Math.min(M.N,st.K+1); sayWatch(); draw(); };
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ clearTimeout(timer); setTab(b.dataset.tab); });
+$('#cfac').onclick=()=>{ st.colorBy='facies'; $('#cfac').setAttribute('aria-pressed',true); $('#cage').setAttribute('aria-pressed',false); draw(); };
+$('#cage').onclick=()=>{ st.colorBy='age'; $('#cage').setAttribute('aria-pressed',true); $('#cfac').setAttribute('aria-pressed',false); draw(); };
+$('#bcheck').onclick=()=>checkBuild(false); $('#bshow').onclick=()=>checkBuild(true); $('#bnext').onclick=nextBuild; $('#breset').onclick=()=>{ initBuild(); $('#bsay').innerHTML=''; draw(); };
+$('#qstart').onclick=quizStart; $('#qskip').onclick=()=>{ st.quiz.mark=null; quizReveal(''); }; $('#qnext').onclick=quizNext;
+const rerun=()=>{ st.P={amp:+$('#amp').value,supply:+$('#sup').value}; compute(); saySummary(); draw(); };
+$('#amp').oninput=rerun; $('#sup').oninput=rerun; $('#xreset').onclick=()=>{ st.P={supply:1,amp:20}; compute(); saySummary(); draw(); };
+let drag=null;
+const pos=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+cv.addEventListener('pointerdown',e=>{ const [px,py]=pos(e);
+  if(st.tab==='build'&&!st.build.solved&&!st.build.all){ const b=st.build, da=Math.abs(px-G.X(b.a)), db=Math.abs(px-G.X(b.b)); if(py>G.secTop&&Math.min(da,db)<40){ drag=da<=db?'a':'b'; cv.setPointerCapture(e.pointerId); cv.style.touchAction='none'; e.preventDefault(); } }
+  else if(st.tab==='surfaces'&&st.quiz) quizClick(px,py); });
+cv.addEventListener('pointermove',e=>{ const [px,py]=pos(e);
+  if(drag){ st.build[drag]=Math.max(0,Math.min(M.L,G.invX(px))); draw(); return; }
+  if(st.tab==='build'&&!st.build.all){ const b=st.build; cv.style.cursor=(!b.solved&&Math.min(Math.abs(px-G.X(b.a)),Math.abs(px-G.X(b.b)))<40&&py>G.secTop)?'ew-resize':'default'; return; }
+  let hk=null; if(px>=G.left&&px<=G.left+G.pw&&py>=G.whTop&&py<=G.whTop+G.whH){ hk=Math.ceil(G.invT(py)); if(hk<1||hk>M.N)hk=null; }
+  if(st.tab==='watch'&&st.K<M.N) hk=null; if(st.tab==='surfaces'&&st.quiz) hk=null;
+  cv.style.cursor=(st.tab==='surfaces'&&st.quiz&&!st.quiz.answered)?'crosshair':'default';
+  if(hk!==st.hoverK){ st.hoverK=hk; draw(); } });
+const endDrag=()=>{ drag=null; cv.style.touchAction='pan-y'; };
+cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('pointerleave',()=>{ if(st.hoverK!==null){ st.hoverK=null; draw(); } });
+document.addEventListener('keydown',e=>{ if(st.tab!=='watch'||e.target.tagName==='INPUT')return; if(e.key==='ArrowRight'){ $('#next').click(); e.preventDefault(); } if(e.key==='ArrowLeft'){ $('#prev').click(); e.preventDefault(); } });
+const redraw=()=>{ readCss(); if(st.tab==='surfaces')renderChips(); draw(); };
+new ResizeObserver(()=>draw()).observe($('.fig'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+readCss(); compute(); setTab('watch');
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

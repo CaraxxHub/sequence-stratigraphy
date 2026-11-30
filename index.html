@@ -49,6 +49,8 @@
         .module-header.mod-3 { background: linear-gradient(135deg, #1D4E2A, #43B02A); }
         .module-header.mod-4 { background: linear-gradient(135deg, #4A1E5E, #8E4FB0); }
         .mod-5 { background: linear-gradient(135deg, #7A1F1F, #C0392B); }
+        .mod-6 { background: linear-gradient(135deg, #0B4F4A, #1E9E8F); }
+        .lock-note { background: #FFF8E1; border-left: 4px solid #D97706; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 0 0 24px; color: #7C4A03; font-size: 0.95rem; }
         .module-header.tool-ex { background: linear-gradient(135deg, #24425F, #4F7CA8); }
         .module-header.tool-exam { background: linear-gradient(135deg, #5A1A1A, #A33A2E); }
         .module-number { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; margin-bottom: 4px; }
@@ -350,6 +352,22 @@
                     </div>
                 </div>
             </a>
+            <a href="module6_wheeler.html" class="module-card" data-open-from="2026-11-30T14:30:00+01:00" data-open-label="30.11.2026, 14:30">
+                <div class="module-header mod-6">
+                    <div class="module-number"><span class="en">Module 6 · Block 6</span><span class="de">Modul 6 · Block 6</span></div>
+                    <h3 class="module-title"><span class="en">Wheeler diagrams</span><span class="de">Wheeler-Diagramme</span></h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-description">
+                        <span class="en">From the cross-section to time: how to build a Wheeler diagram, what its gaps mean, and where each surface plots on it. With the interactive Wheeler Lab.</span>
+                        <span class="de">Vom Profil zur Zeit: wie man ein Wheeler-Diagramm konstruiert, was seine Lücken bedeuten und wo jede Fläche darin liegt. Mit dem interaktiven Wheeler Lab.</span>
+                    </p>
+                    <div class="module-footer">
+                        <span class="module-meta">30.11.2026</span>
+                        <span class="module-action"><span class="en">Open →</span><span class="de">Öffnen →</span></span>
+                    </div>
+                </div>
+            </a>
         </div>
 
         <!-- ASSIGNMENTS -->
@@ -438,6 +456,22 @@
         </div>
 
         <div class="modules-grid">
+            <a href="wheeler_lab.html" class="module-card" data-open-from="2026-11-30T14:30:00+01:00" data-open-label="30.11.2026, 14:30">
+                <div class="module-header mod-6">
+                    <div class="module-number"><span class="en">Interactive · Module 6</span><span class="de">Interaktiv · Modul 6</span></div>
+                    <h3 class="module-title">Wheeler Lab</h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-description">
+                        <span class="en">Watch a section and its Wheeler diagram grow together, build seven layers yourself, place six surfaces in time, and change the base-level fall and the sediment supply.</span>
+                        <span class="de">Profil und Wheeler-Diagramm wachsen gemeinsam: sieben Schichten selbst eintragen, sechs Flächen in der Zeit platzieren, Basisniveau-Abfall und Sedimentzufuhr verändern.</span>
+                    </p>
+                    <div class="module-footer">
+                        <span class="module-meta">30.11.2026</span>
+                        <span class="module-action"><span class="en">Open →</span><span class="de">Öffnen →</span></span>
+                    </div>
+                </div>
+            </a>
             <div class="module-card">
                 <div class="module-header tool-exam">
                     <div class="module-number"><span class="en">Exam · 01.02.2027</span><span class="de">Prüfung · 01.02.2027</span></div>
@@ -528,6 +562,12 @@
             badge.textContent = user.role;
             badge.classList.toggle('instructor', user.role === 'Instructor');
             overlay.classList.add('hidden');
+            if (window.SeqAccess.applyLocks) window.SeqAccess.applyLocks(user);
+            if (params.get('locked') === '1' && !document.getElementById('lockNote')) {
+                var n = document.createElement('div'); n.id = 'lockNote'; n.className = 'lock-note';
+                n.textContent = 'That page is not open yet. It opens at the start of the lecture.';
+                var mc = document.querySelector('.main-content'); mc.insertBefore(n, mc.firstChild);
+            }
         }
 
         function showLogin() {

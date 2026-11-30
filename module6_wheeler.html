@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-open-from="2026-11-30T14:30:00+01:00">
+<head>
+    <script src="assets/access.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Wheeler Diagrams | Sequence Stratigraphy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/platform.css">
+    <style>
+        /* Module 6 page-specific styles */
+        .logout-btn { background: var(--fau-blue); color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .logout-btn:hover { background: var(--fau-blue-dark); }
+        .nav-links .logout-btn { margin-left: 8px; flex: 0 0 auto; }
+        .nav-links a { white-space: nowrap; }
+        .figure-container a.zoom { display: block; cursor: zoom-in; }
+        .fig-hint { display: block; text-align: right; font-size: 0.78rem; color: var(--gray-500); margin-top: 6px; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--fau-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .figure-container img.wide { max-width: 100%; height: auto; }
+        details.answer { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+        details.answer summary { cursor: pointer; font-weight: 600; color: var(--fau-blue); }
+        details.answer[open] summary { margin-bottom: 10px; }
+        .lede { font-size: 1.05rem; color: var(--gray-700); }
+        .formula { font-family: "Merriweather", Georgia, serif; background: var(--gray-100); border-radius: 8px; padding: 10px 14px; margin: 12px 0; text-align: center; overflow-x: auto; }
+        /* calculator */
+        .calc { border: 1px solid var(--gray-200); border-radius: 12px; padding: 18px; background: #fff; margin: 20px 0; }
+        .calc h4 { color: var(--fau-blue); margin-bottom: 10px; }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .calc label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 4px; }
+        .calc input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 1rem; font-family: inherit; }
+        .calc .hint { font-size: 0.78rem; color: var(--gray-500); }
+        .calc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+        .calc-btns button { border: 1px solid var(--fau-blue); background: #fff; color: var(--fau-blue); border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+        .calc-btns button:hover { background: var(--fau-blue); color: #fff; }
+        .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+        .calc-out div { background: var(--gray-50); border-radius: 8px; padding: 10px 12px; }
+        .calc-out .k { font-size: 0.78rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.03em; }
+        .calc-out .v { font-size: 1.05rem; font-weight: 700; color: var(--gray-900); }
+        .calc-verdict { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--fau-blue); background: #EEF4FB; }
+        .calc-verdict.fr { border-left-color: #B03A2E; background: #FBEDEB; }
+        .calc-verdict.nr { border-left-color: #1E7B5A; background: #EAF6F0; }
+        .scen-table td, .scen-table th { text-align: center; }
+        .sf { display: inline-block; min-width: 3.1em; text-align: center; color: #fff; font-weight: 700; font-size: 0.8rem; border-radius: 6px; padding: 2px 7px; }
+        .sf.su, .sf.cc { background: #C00000; } .sf.bsfr { background: #7B2D8E; } .sf.rsme { background: #8A4B14; } .sf.mrs { background: #E07B00; } .sf.trs { background: #0077B6; } .sf.mfs { background: #157A3A; }
+        .calc select { width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 0.95rem; font-family: inherit; background: #fff; }
+        @media (max-width: 640px) {
+            .header-top { font-size: 0.7rem; }
+            .header-main { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px; }
+            .site-subtitle { display: none; }
+            .nav-links { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a { white-space: nowrap; padding: 6px 10px; flex: 0 0 auto; }
+            .data-table { display: block; overflow-x: auto; }
+        }
+    </style>
+    <style>
+        .lab-cta { background: var(--fau-blue); color: #fff; border-radius: 12px; padding: 22px 24px; margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+        .lab-cta p { margin: 0; color: #fff; flex: 1 1 320px; }
+        .lab-cta a { background: #fff; color: var(--fau-blue); font-weight: 700; text-decoration: none; border-radius: 8px; padding: 12px 20px; white-space: nowrap; }
+        ol.steps { margin: 12px 0 12px 22px; color: var(--gray-700); } ol.steps li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-top">
+            <div class="header-top-inner">
+                <div class="breadcrumb">
+                    <a href="https://www.gzn.nat.fau.de">GeoZentrum Nordbayern</a> › <a href="index.html">Sequence Stratigraphy</a> › Module 6
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="site-brand">
+                <div class="brand-mark">SS</div>
+                <div class="brand-divider"></div>
+                <div>
+                    <div class="site-title">Sequence Stratigraphy</div>
+                    <div class="site-subtitle">MSc Course · Seismo- und Sequenzstratigraphie (AS-F1 / GT-F1)</div>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="module0_course_skeleton.html">Course</a>
+                                <a href="module3_controlling_factors.html">Controls</a>
+                <a href="module4_litho_vs_sequence.html">Correlation</a>
+                <a href="module5_surfaces.html">Surfaces</a>
+                <a href="module6_wheeler.html" class="active">Wheeler</a>
+                <button class="logout-btn" type="button" onclick="SeqAccess.logout()">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+                <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Module 6 · Lecture 6 · ~90 minutes</div>
+            <h1>Wheeler Diagrams</h1>
+            <p class="hero-description">From the cross-section to time: how to build a chronostratigraphic chart, what its gaps mean, and where each surface plots on it</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="objectives">
+            <h2>Learning Objectives</h2>
+            <ul>
+                <li>Explain what changes and what stays the same when a cross-section is redrawn as a Wheeler diagram</li>
+                <li>Build a Wheeler diagram from a section: order the time lines, find the ends of each layer, project them, draw the bar</li>
+                <li>Read stratal terminations (onlap, offlap, downlap) as the ends of bars in time, and truncation as record removed</li>
+                <li>Separate the two parts of a gap: time with no deposition, and time whose record was eroded</li>
+                <li>Place the sequence stratigraphic surfaces on a Wheeler diagram, and explain why some plot as time lines and others as an area or a sloping line</li>
+                <li>Decide relative age from what rests on what, and never from elevation in the section</li>
+                <li>Name the limits of a Wheeler diagram: relative time, dependence on interpretation and geometry, one dip section, no statement about cause</li>
+            </ul>
+        </div>
+
+        <div class="lab-cta">
+            <p><strong>Wheeler Lab.</strong> The interactive part of this module: watch a section and its Wheeler diagram grow together, build seven layers yourself, place six surfaces, and change the controls.</p>
+            <a href="wheeler_lab.html">Open the Wheeler Lab →</a>
+        </div>
+
+        <!-- PART I -->
+        <section class="section">
+            <h2>Part I: From the Section to Time</h2>
+            <h3>1. What a section hides</h3>
+            <p class="lede">A cross-section shows where the rock is. It does not show when each layer was laid down, or how much time left no rock at all.</p>
+            <p>Figure 1 is a shoreline system on a ramp, with land on the left and the basin on the right. The thin lines are time lines. Try three questions before you read on. Is the lowest wedge the oldest rock in the section? At kilometre 30, how much of the time left no rock? Where was the shoreline when the lowest wedge formed? The section holds the answers, but you have to reconstruct the whole history in your head to get them. A Wheeler diagram shows them directly.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_open.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_open.png" alt="Cross-section of a shoreline system on a ramp: coastal plain deposits landward, shoreface and offshore wedges stepping down and basinward, then a younger wedge on top." loading="lazy" width="1900" height="597"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 1.</strong> The section used throughout this module. Green: coastal plain and river. Yellow: shoreface. Blue-grey: offshore mud. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+            <h3>2. Wheeler's idea: plot time, not thickness</h3>
+            <p>Harry Wheeler published the idea in 1958 in a paper called "Time-stratigraphy". Figure 2 shows his own example. Panel (a) is a structural section: the rock as it is today. In panel (b) the vertical axis is time. The horizontal axis is unchanged, so every point keeps its position (for a folded or faulted section this is a simplification: Qayyum et al., 2017, section 3.3.4). The time lines of the section become horizontal lines, and each unit plots between them. Thickness is gone. And areas appear that are labelled "hiatus": time for which there is no rock at that place. In the section that time is hidden inside a single line.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_qayyum2017_fig5.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_qayyum2017_fig5.png" style="max-width:640px" alt="Top: a structural section with folded and eroded units. Bottom: the same units redrawn with time on the vertical axis, as bands between horizontal time lines, separated by white areas labelled hiatus." loading="lazy" width="1700" height="1307"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 2.</strong> A structural section (a) and its Wheeler diagram (b). <em>Source: Qayyum, Betzler &amp; Catuneanu (2017), Fig. 5, panels a and b; the example was originally produced by Wheeler (1958). Qayyum et al. note that the missing sections are not correctly located in the original chart (b); their corrected version, panel (c), is not shown here.</em></figcaption>
+            </figure>
+
+            <div class="key-concept">
+                <h4>The transformation in one sentence</h4>
+                <p>Keep the distance axis, replace elevation by time: time lines become horizontal, and missing time becomes visible.</p>
+            </div>
+            <h3>3. What a gap is made of</h3>
+            <p>In 1964 Wheeler linked base level to his chart and divided the gaps into two parts, hiatus and degradation vacuity (Figure 3). In this course the terms are used as follows. The <strong>hiatus</strong> is the time in which nothing was laid down at that place, or erosion was active. The <strong>degradation vacuity</strong> is the time whose record was laid down as rock and was then removed by erosion. The two parts tell different things: the first, how long a surface was exposed or starved; the second, how deep erosion cut. In the Wheeler Lab they are kept apart: blank cells mean that nothing was laid down, hatched cells mean that a layer was laid down and later eroded. The Lab can separate the two because it is a model that knows what was laid down. In a diagram built from a real section, which rests on geometry alone, erosional and non-depositional gaps look the same (Qayyum et al., 2017, section 3.3.5).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_qayyum2017_fig6.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_qayyum2017_fig6.png" style="max-width:520px" alt="Top: section with two sequences separated by an unconformity. Bottom: time diagram in which the gap between the sequences is divided into a hiatus and a degradation vacuity." loading="lazy" width="1700" height="1923"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 3.</strong> An unconformity in the section (a) and in time (b), where the gap is divided into hiatus and degradation vacuity. <em>Source: Qayyum, Betzler &amp; Catuneanu (2017), Fig. 6, after Wheeler (1964, Fig. 2).</em></figcaption>
+            </figure>
+
+            <h3>4. One line in the rock, two edges in time</h3>
+            <p>Figure 4 is older than Wheeler: the onlap–offlap model of Grabau (1906). In the section the red line is a subaerial unconformity. In time it has two edges. Along the lower edge, the regressive periods, deposition stops progressively later in a basinward direction (offlap). Along the upper edge, the transgressive periods, deposition returns progressively later in a landward direction (onlap). Between the edges lies the gap, labelled hiatus in the figure (here the word stands for the whole gap). Neither edge is horizontal. Keep this shape in mind: in Part III it is the shape of the subaerial unconformity on your own diagram.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_qayyum2017_fig4.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_qayyum2017_fig4.png" alt="Left: section with offlaps and onlaps marked along a red unconformity. Right: the same with regressive periods along the lower edge of the hiatus and transgressive periods along the upper edge." loading="lazy" width="1700" height="427"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 4.</strong> Onlap–offlap model and the dual nature of an unconformity. <em>Source: Qayyum, Betzler &amp; Catuneanu (2017), Fig. 4, modified from Grabau (1906).</em></figcaption>
+            </figure>
+
+        </section>
+
+        <!-- PART II -->
+        <section class="section">
+            <h2>Part II: Building a Wheeler Diagram</h2>
+            <h3>5. Four steps</h3>
+            <ol class="steps">
+                <li><strong>Order the time lines.</strong> Number them in the order in which they were laid down. This is where most errors start (section 9).</li>
+                <li><strong>Find the ends of one layer.</strong> Follow the layer landward and basinward to the points where its thickness reaches zero.</li>
+                <li><strong>Project both ends straight down.</strong> The distance axis is shared: kilometre 50 in the section is kilometre 50 in the diagram.</li>
+                <li><strong>Draw the bar</strong> between the two projections, in the row of that layer's time step. Take the next layer.</li>
+            </ol>
+            <p>Everything else, the gaps, the path of the shoreline and the surfaces, appears once the bars are in place.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_build.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_build.png" alt="Section above with one layer highlighted; Wheeler diagram below with a bar and two handles in the row of that layer, joined to the section by vertical dashed lines." loading="lazy" width="1900" height="1203"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 5.</strong> Building one bar: the highlighted layer, its two ends projected vertically, and the bar in its time row. On the right, base level at the shoreline through time. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+            <h3>6. The ends of a bar are terminations</h3>
+            <p>A layer ends at a stratal termination, so the terminations you mark in a section are the left and right ends of the bars in time. Figure 6 shows this for a shelf setting. Where deposition returns onto the unconformity, the bars step landward: <strong>fluvial onlap</strong>. In the forced regressive package the bars start further and further basinward, with nothing behind them: <strong>offlap</strong>. Where a layer thins onto the older sea floor, the bar ends basinward: <strong>downlap</strong>. <strong>Truncation</strong> is different: the bar was once longer and its end was eroded; in the Lab that part is hatched. Offshore, long intervals of time are represented by very little rock: the <strong>condensed section</strong>. The labels HST, FSST, LST and TST are systems tracts, the subject of the next module.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_catuneanu2019a_fig70.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_catuneanu2019a_fig70.png" alt="Time-domain diagram of two sequences: horizontal bars with fluvial onlap landward, offlap in the forced regressive package, downlap basinward, hiatus of the subaerial unconformity, and condensed sections." loading="lazy" width="1700" height="392"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 6.</strong> Stratal stacking patterns in downstream-controlled settings, in a time domain (dip-oriented section, shelf setting). The degree of preservation of the sedimentary record increases in a downdip direction. <em>Source: Catuneanu (2019), Fig. 70.</em></figcaption>
+            </figure>
+
+            <h3>7. Forced regression: the gap opens</h3>
+            <p>In the model, base level falls from step 7 to step 13. Figure 7 stops at step 12. The new layer has no topset: it starts at the shoreline, and so does its bar. Each layer lies lower and further basinward than the one before, so the bars step basinward row after row. Landward of the shoreline nothing is laid down, and this blank area grows basinward with every step. The hatched cells in the rows below are coastal plain of the earlier normal regression, removed by erosion during the fall.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_k12.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_k12.png" alt="The model at step 12: forced regressive wedges stepping down in the section; bars stepping basinward in the Wheeler diagram, with a blank area and hatched cells landward." loading="lazy" width="1900" height="1203"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 7.</strong> Step 12 of 30, during base-level fall. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+            <h3>8. Transgression: deposition, erosion and starvation side by side</h3>
+            <p>From step 18 to step 24 base level rises faster than the supply can fill, and the shoreline retreats (Figure 8). The record of one step is now in two separate pieces. Landward, the coastal plain aggrades and its bars reach further landward at each step: fluvial onlap. Seaward of the shoreline there is a second body, offshore mud, which steps landward with the shoreline. Between the two, at the shoreline, waves erode; the hatched cells show the record they removed. The outer shelf receives almost nothing.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_k22.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_k22.png" alt="The model at step 22: the shoreline path turns landward; coastal plain bars onlap landward, marine bars step landward, with hatched cells between them." loading="lazy" width="1900" height="1203"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 8.</strong> Step 22 of 30, during transgression. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+            <h3 id="age">9. Age is not elevation</h3>
+            <p>Figure 9 is the same section coloured by age. The wedges that step down the ramp were laid down in steps 7 to 13, and the lowest deposits of all in steps 14 to 18. The oldest rock, steps 1 to 6, lies higher, beneath the coastal plain. A package that sits low but rests against the front of another package is younger than it.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_age.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_age.png" alt="The section coloured by age: the oldest layers lie high on the landward side, the forced regressive wedges lower down are younger." loading="lazy" width="1900" height="597"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 9.</strong> The section coloured by age (dark blue: oldest; yellow: youngest). <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+            <div class="warning-box">
+                <h4>The trap of Assignment 4</h4>
+                <p>In the shelf-edge section of Assignment 4, the lowstand wedges lie low on the slope, below the shelf, but they are younger than the shelf deposits they rest against. If you order packages by height, the trajectory comes out wrong, and every surface read from it inherits the error. Decide age from what rests on what.</p>
+            </div>
+        </section>
+
+        <!-- PART III -->
+        <section class="section">
+            <h2>Part III: Surfaces on the Wheeler Diagram</h2>
+            <h3>10. One moment, or a span of time</h3>
+            <p>Module 5 linked each surface to an event or a stage of the base-level cycle. That link decides how the surface plots in time. Four surfaces record one event at the shoreline: the basal surface of forced regression (onset of forced regression), the correlative conformity (end of forced regression), the maximum regressive surface (end of regression) and the maximum flooding surface (end of transgression). The others form over a span of time: the subaerial unconformity extends basinward for as long as the shoreline is forced to regress, the regressive surface of marine erosion is scoured during the same stage, and the transgressive ravinement surfaces are scoured while the shoreline transgresses (Catuneanu, 2006, chapters 4 and 7).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_catuneanu2019a_fig38.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_catuneanu2019a_fig38.png" style="max-width:680px" alt="Two dip sections of a shelf setting with systems tracts in colour and the sequence stratigraphic surfaces as coloured lines; legend below." loading="lazy" width="1667" height="1332"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 10.</strong> Architecture of systems tracts and sequence stratigraphic surfaces in a shelf setting. TSE: transgressive surface of erosion, in this diagram a wave-ravinement surface. A: the subaerial unconformity forms during forced regression, the case used in this module. B: a less common case, in which it forms during transgression. <em>Source: Catuneanu (2019), Fig. 38.</em></figcaption>
+            </figure>
+
+            <h3>11. Four time lines, an area and a slope</h3>
+            <p>Figure 11 shows the surfaces of the model in both views. The four event surfaces are horizontal lines, because one moment is one row. In the model the basal surface of forced regression is at step 6 and the correlative conformity at step 13; both exist only seaward of the shoreline of that moment. The maximum regressive surface is at step 17, where the shoreline path turns landward, and the maximum flooding surface at step 24, where it turns basinward again. The subaerial unconformity is an area: it opens with the fall, widens basinward and closes only when fluvial onlap returns, later towards the land. The wave-ravinement surface is a sloping line, younger landward.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_surf.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_surf.png" alt="Section and Wheeler diagram with six surfaces: four horizontal lines for BSFR, CC, MRS and MFS, a shaded area for the subaerial unconformity, and a sloping dashed line for the wave-ravinement surface." loading="lazy" width="1900" height="1203"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 11.</strong> The surfaces of the model in the section and in time. The black line is the path of the shoreline. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em> <em>The model does not produce a wave-cut scour during the fall, so no regressive surface of marine erosion is drawn.</em></figcaption>
+            </figure>
+
+            <table class="data-table">
+                <thead><tr><th>Surface</th><th>Read it from</th><th>On the Wheeler diagram</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="sf bsfr">BSFR</span></td><td>Onset of forced regression: the base of the first row with no topset</td><td>Horizontal line, seaward of the shoreline</td></tr>
+                    <tr><td><span class="sf cc">CC</span></td><td>End of forced regression: the top of the last row with no topset</td><td>Horizontal line, starting where the SU ends</td></tr>
+                    <tr><td><span class="sf mrs">MRS</span></td><td>The shoreline path turns from basinward to landward</td><td>Horizontal line at the turn</td></tr>
+                    <tr><td><span class="sf mfs">MFS</span></td><td>The shoreline path turns from landward to basinward</td><td>Horizontal line at the turn; downlap above it</td></tr>
+                    <tr><td><span class="sf su">SU</span></td><td>No bars landward of the shoreline during the fall</td><td>An area, closed from above by fluvial onlap</td></tr>
+                    <tr><td><span class="sf trs">WRS</span></td><td>Landward end of the marine bars during transgression</td><td>Sloping line, younger landward</td></tr>
+                </tbody>
+            </table>
+            <div class="key-concept">
+                <h4>Order of work</h4>
+                <p>Draw the path of the shoreline first and find its turns. Name the surfaces second.</p>
+            </div>
+            <div class="warning-box">
+                <h4>Time lines only along dip</h4>
+                <p>The four event surfaces have a low diachroneity along a dip section. Along strike, subsidence and sedimentation rates vary, and the maximum regressive and maximum flooding surfaces in particular may be diachronous (Catuneanu, 2006, chapter 7). A Wheeler diagram is drawn for one section.</p>
+            </div>
+            <h3>12. No fall: which surfaces remain?</h3>
+            <p>In Figure 12 the base-level fall of the model is set to zero; the supply is unchanged. Base level never falls: it rises, stands still (steps 7 to 13) and rises again. The shoreline still regresses, transgresses and regresses again, so the maximum regressive surface, the wave-ravinement surface and the maximum flooding surface are still present. The subaerial unconformity, the basal surface of forced regression and the correlative conformity are absent: in this setting, where the shoreline controls the rivers, each of them needs a base-level fall (for the less common alternative see Figure 10, panel B). The diagram also does not say why base level changed: the model has one base-level curve and no separate eustasy or subsidence.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/m6_lab_nofall.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/m6_lab_nofall.png" alt="The model with no base-level fall: the Wheeler diagram shows a shoreline path that turns twice, with only the maximum regressive and maximum flooding surfaces and a short ravinement line." loading="lazy" width="1900" height="1203"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 12.</strong> The model with the base-level fall set to zero. <em>Source: Wheeler Lab, a schematic geometric model made for this course (shoreline system on a ramp, 30 equal time steps, constant sediment supply). It shows geometry and timing and is not a process simulation; strong vertical exaggeration.</em></figcaption>
+            </figure>
+
+        </section>
+
+        <!-- PART IV -->
+        <section class="section">
+            <h2>Part IV: Limits</h2>
+            <h3>13. What a Wheeler diagram cannot tell you</h3>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_qayyum2017_fig3.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_qayyum2017_fig3.png" style="max-width:560px" alt="Chart: chronostratigraphic charts based on relative or arbitrary timelines give Wheeler diagrams; absolute timelines require biostratigraphic or geochronologic calibration." loading="lazy" width="1440" height="480"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 13.</strong> Two types of chronostratigraphic charts, based on relative (arbitrary) or absolute timelines. <em>Source: Qayyum, Betzler &amp; Catuneanu (2017), Fig. 3, modified from Qayyum et al. (2015).</em></figcaption>
+            </figure>
+
+            <table class="data-table">
+                <thead><tr><th>Limit</th><th>What it means</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Relative time</strong></td><td>The rows are ordered, not dated. Wheeler diagrams are originally based on relative dating; absolute ages need calibration by biostratigraphy or geochronology (Qayyum et al., 2017). Equal rows need not be equal durations (in the Lab they are equal by construction).</td></tr>
+                    <tr><td><strong>Geometry only</strong></td><td>From a real section, erosional and non-depositional gaps look the same, and gaps with no geometric expression are poorly represented (Qayyum et al., 2017, section 3.3.5).</td></tr>
+                    <tr><td><strong>An interpretation</strong></td><td>The diagram depends on the time lines and terminations you picked. A wrong order of packages gives a tidy and wrong diagram.</td></tr>
+                    <tr><td><strong>One dip section</strong></td><td>Along strike the event surfaces may differ in age (section 11).</td></tr>
+                    <tr><td><strong>When and where, not why</strong></td><td>The diagram records what the shoreline did. It does not identify the cause of a base-level change.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section key-points">
+            <h2>Key Points Summary</h2>
+            <ul>
+                <li>A Wheeler diagram keeps the distance axis of the section and replaces elevation by time; layers become horizontal bars and missing time becomes visible</li>
+                <li>Construction: order the time lines, find the two ends of each layer, project them vertically, draw the bar in its time row</li>
+                <li>The ends of the bars are stratal terminations: onlap, offlap, downlap; truncation shortens a bar after it was laid down</li>
+                <li>A gap has two parts, in the terms of Wheeler (1964): hiatus (nothing laid down, or erosion active) and degradation vacuity (record laid down, then eroded)</li>
+                <li>Relative age is decided by what rests on what, never by elevation</li>
+                <li>BSFR, CC, MRS and MFS record events and plot as time lines along dip; the SU plots as an area that widens basinward during the fall; ravinement surfaces plot as sloping lines, younger landward</li>
+                <li>Find the turns of the shoreline path first, name the surfaces second</li>
+                <li>Without a base-level fall there is no BSFR or CC and, in downstream-controlled settings, no SU; regression and transgression, MRS and MFS can still occur</li>
+                <li>A Wheeler diagram gives relative time, depends on the interpretation, rests on geometry, is valid for one section, and does not identify causes</li>
+            </ul>
+        </section>
+
+        <section class="reference-list">
+            <h4>Key References</h4>
+            <p><strong>Core reading:</strong> Qayyum, F., Betzler, C., Catuneanu, O. (2017) The Wheeler diagram, flattening theory, and time. Marine and Petroleum Geology 86, 1417–1430 (sections 1 to 3) • Catuneanu, O. (2006) Principles of Sequence Stratigraphy. Elsevier, Amsterdam (Figs 4.7 and 5.5; chapter 7, Time attributes of stratigraphic surfaces)</p>
+            <p><strong>Figures:</strong> Catuneanu, O. (2019) Model-independent sequence stratigraphy. Earth-Science Reviews 188, 312–388 (Figs 38 and 70)</p>
+            <p><strong>Original papers (as cited in Qayyum et al., 2017, and Catuneanu, 2019):</strong> Grabau, A.W. (1906) Types of sedimentary overlap. Geological Society of America Bulletin 17, 567–636 • Wheeler, H.E. (1958) Time-stratigraphy. AAPG Bulletin 42, 1047–1063 • Wheeler, H.E. (1964) Baselevel, lithosphere surface, and time-stratigraphy. Geological Society of America Bulletin 75, 599–610</p>
+        </section>
+
+        <section class="section quiz-section">
+            <h2>Self-Assessment Quiz</h2>
+            <p>Each question asks you to reason, not to recall. Options are shuffled every time the page loads.</p>
+            <button onclick="startQuiz()" class="start-quiz-btn">Start Quiz (12 Questions)</button>
+            <div id="quiz-container"></div>
+        </section>
+
+        <div class="module-nav">
+            <a href="module5_surfaces.html" class="nav-btn">← Previous: Sequence Stratigraphic Surfaces</a>
+            <a href="wheeler_lab.html" class="nav-btn">Open the Wheeler Lab →</a>
+        </div>
+    </main>
+
+
+<footer>
+        <div class="footer-inner">
+            <div class="footer-info">
+                <h4>GeoZentrum Nordbayern</h4>
+                <p>Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
+                <p>Course Instructor: <a href="mailto:luca.caracciolo@fau.de">PD Dr. Luca Caracciolo</a></p>
+            </div>
+        </div>
+    </footer>
+
+        <script>
+        const quizQuestions = [
+            {
+                "question": "A layer is 40 m thick near the shoreline and 2 m thick offshore. How is it drawn on a Wheeler diagram?",
+                "options": [
+                    "As a bar of constant height, as long as the layer is wide, in the row of its time step",
+                    "As a wedge that is tall near the shoreline and thin offshore",
+                    "As two bars, one for the thick part and one for the thin part",
+                    "As a point at the position of maximum thickness"
+                ],
+                "correct": 0,
+                "explanation": "The vertical axis is time, not thickness. A layer laid down in one time step occupies one row over its whole lateral extent."
+            },
+            {
+                "question": "In a section, a layer pinches out landward against older, inclined strata. What does this become on the Wheeler diagram?",
+                "options": [
+                    "The landward end of that layer's bar: an onlap",
+                    "The basinward end of the bar: a downlap",
+                    "A hatched area: record removed by erosion",
+                    "Nothing; pinch-outs are not shown in time"
+                ],
+                "correct": 0,
+                "explanation": "A layer ends at a stratal termination. A landward pinch-out against an inclined surface is onlap, and it fixes the landward end of the bar."
+            },
+            {
+                "question": "At one place, rows 4 to 6 are hatched and rows 7 to 20 are blank. What happened there?",
+                "options": [
+                    "Layers were laid down in steps 4 to 6 and later eroded; in steps 7 to 20 nothing was laid down",
+                    "Nothing was ever laid down in steps 4 to 20",
+                    "Layers were laid down in all of steps 4 to 20 and then eroded",
+                    "Deposition was continuous but very thin"
+                ],
+                "correct": 0,
+                "explanation": "Hatched cells are record that existed and was removed (degradation vacuity). Blank cells are time in which nothing was laid down or erosion was active (hiatus)."
+            },
+            {
+                "question": "In the section of this module, the lowest wedges lie well below the coastal plain deposits on the landward side. Which statement is correct?",
+                "options": [
+                    "The wedges are younger: they were laid down during and after the fall, against the front of the older deposits",
+                    "The wedges are older, because lower strata are always older",
+                    "The two are the same age, because they are at different places",
+                    "Their relative age cannot be decided from a section"
+                ],
+                "correct": 0,
+                "explanation": "Superposition applies to what rests on what, not to elevation. The wedges low on the ramp were laid down in steps 7 to 18, the deposits beneath the coastal plain in steps 1 to 6."
+            },
+            {
+                "question": "During forced regression, where does the bar of each new time step begin?",
+                "options": [
+                    "At the shoreline of that step, because no topset is laid down landward of it",
+                    "At the landward edge of the diagram, because rivers always aggrade",
+                    "At the same place as the bar below it",
+                    "At the basinward end of the previous bar"
+                ],
+                "correct": 0,
+                "explanation": "While base level falls the land is a zone of erosion or bypass. The new layer has no topset, so its bar starts at the shoreline, further basinward at each step (offlap)."
+            },
+            {
+                "question": "Why does the subaerial unconformity plot as an area and not as a line?",
+                "options": [
+                    "Because it forms and extends basinward for as long as base level falls, and deposition returns at different times at different places",
+                    "Because it is always thicker than other surfaces",
+                    "Because it is drawn with a wider pen by convention",
+                    "Because it forms at one moment but is later folded"
+                ],
+                "correct": 0,
+                "explanation": "The surface corresponds to a hiatus that grows basinward during forced regression and is closed by fluvial onlap, later towards the land. In time that is an area with two sloping edges."
+            },
+            {
+                "question": "You have drawn all the bars. Which is the most direct way to find the maximum flooding surface?",
+                "options": [
+                    "Draw the path of the shoreline and take the row where it turns from landward to basinward",
+                    "Take the row with the longest bar",
+                    "Take the top of the largest blank area",
+                    "Take the row in which base level is highest"
+                ],
+                "correct": 0,
+                "explanation": "The maximum flooding surface marks the end of transgression. That is a turn of the shoreline path; it depends on supply as well as on base level, so it need not coincide with the highest base level."
+            },
+            {
+                "question": "On a Wheeler diagram a wave-ravinement surface is a sloping line. In which direction does it become younger?",
+                "options": [
+                    "Landward, because the waves cut each place when the retreating shoreline passes it",
+                    "Basinward, because the shoreline moves basinward during transgression",
+                    "It has the same age everywhere",
+                    "Upward only; it has no lateral trend"
+                ],
+                "correct": 0,
+                "explanation": "The surface is scoured in parallel with the transgression of the shoreline. The shoreline moves landward, so the surface is younger landward."
+            },
+            {
+                "question": "In the model with the base-level fall set to zero, which surfaces are still present?",
+                "options": [
+                    "The maximum regressive surface, the wave-ravinement surface and the maximum flooding surface",
+                    "The subaerial unconformity and the correlative conformity",
+                    "All six surfaces",
+                    "None, because there is no cycle without a fall"
+                ],
+                "correct": 0,
+                "explanation": "Regression and transgression still alternate when base level never falls but its rate of rise changes, so the surfaces linked to the turns of the shoreline remain. The surfaces that need a fall are absent."
+            },
+            {
+                "question": "Two rows of a Wheeler diagram have the same height. What does that tell you about the duration of the two time steps?",
+                "options": [
+                    "Nothing in general: rows give the order of events, and durations need calibration with absolute ages",
+                    "They lasted exactly the same time",
+                    "The lower one lasted longer",
+                    "The one with the longer bar lasted longer"
+                ],
+                "correct": 0,
+                "explanation": "Wheeler diagrams are based on relative time. The rows are in the right order; durations require calibration by biostratigraphy or geochronology."
+            },
+            {
+                "question": "A basal surface of forced regression and a correlative conformity are both drawn only seaward of a shoreline position. Why?",
+                "options": [
+                    "Each is the sea floor at one moment, so it exists only where there was sea at that moment",
+                    "They are eroded everywhere else",
+                    "They are drawn short to keep the diagram readable",
+                    "They form only in deep water"
+                ],
+                "correct": 0,
+                "explanation": "Both are sea floors: at the onset and at the end of base-level fall at the shoreline. Landward of the shoreline of that moment the surface of the same age is land."
+            },
+            {
+                "question": "A student orders the packages of a section by elevation and builds a Wheeler diagram. The diagram is tidy. What is the problem?",
+                "options": [
+                    "The diagram is only as good as the order of the time lines; a wrong order gives a consistent-looking but wrong history",
+                    "There is no problem: a tidy diagram is correct",
+                    "The bars will have the wrong height",
+                    "Only the colours will be wrong"
+                ],
+                "correct": 0,
+                "explanation": "A Wheeler diagram is an interpretation. It cannot correct a wrong order of deposition; it displays it."
+            }
+        ];
+
+        quizQuestions.forEach(q => {
+            const right = q.options[q.correct];
+            for (let i = q.options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+            }
+            q.correct = q.options.indexOf(right);
+        });
+
+        let currentQuestion = 0, score = 0, answered = false;
+        function startQuiz() { document.querySelector('.start-quiz-btn').style.display = 'none'; currentQuestion = 0; score = 0; answered = false; loadQuestion(); }
+        function loadQuestion() { const q = quizQuestions[currentQuestion]; document.getElementById('quiz-container').innerHTML = `<div class="quiz-card"><div class="quiz-progress"><div class="progress-text">Question ${currentQuestion + 1} of ${quizQuestions.length}</div><div class="progress-bar"><div class="progress-fill" style="width: ${((currentQuestion + 1) / quizQuestions.length) * 100}%"></div></div></div><div class="question-text">${q.question}</div><div class="options-container">${q.options.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(${i})" id="option-${i}"><span class="option-letter">${String.fromCharCode(65 + i)}</span><span class="option-text">${opt}</span></button>`).join('')}</div><div id="feedback" class="feedback-box"></div><div class="quiz-navigation"><button onclick="previousQuestion()" class="quiz-nav-btn" ${currentQuestion === 0 ? 'disabled' : ''}>← Previous</button><button onclick="nextQuestion()" class="quiz-nav-btn" id="next-btn" disabled>${currentQuestion === quizQuestions.length - 1 ? 'See Results' : 'Next →'}</button></div></div>`; }
+        function selectAnswer(index) { if (answered) return; answered = true; const q = quizQuestions[currentQuestion], isCorrect = index === q.correct; if (isCorrect) score++; document.getElementById(`option-${index}`).classList.add(isCorrect ? 'correct' : 'incorrect'); if (!isCorrect) document.getElementById(`option-${q.correct}`).classList.add('correct'); document.querySelectorAll('.option-btn').forEach(b => b.disabled = true); const fb = document.getElementById('feedback'); fb.className = 'feedback-box ' + (isCorrect ? 'correct-feedback' : 'incorrect-feedback'); fb.innerHTML = `<strong>${isCorrect ? 'Correct.' : 'Not quite.'}</strong> ${q.explanation}`; fb.style.display = 'block'; document.getElementById('next-btn').disabled = false; }
+        function nextQuestion() { if (currentQuestion < quizQuestions.length - 1) { currentQuestion++; answered = false; loadQuestion(); } else { showResults(); } }
+        function previousQuestion() { if (currentQuestion > 0) { currentQuestion--; answered = false; loadQuestion(); } }
+        function showResults() { const percentage = Math.round((score / quizQuestions.length) * 100); let message; if (percentage >= 90) message = 'Outstanding.'; else if (percentage >= 75) message = 'Great work.'; else if (percentage >= 60) message = 'Good effort.'; else message = 'Revisit the sections behind the questions you missed (axes and gaps: Part I; building bars and terminations: Part II; surfaces: Part III; limits: Part IV) and try again.'; document.getElementById('quiz-container').innerHTML = `<div class="quiz-card results-card"><h3>${message}</h3><div class="score-display"><span class="score-number">${score}</span> / ${quizQuestions.length}</div><div class="percentage">${percentage}%</div><button onclick="startQuiz()" class="start-quiz-btn" style="margin-top: 20px; display:inline-block;">Retake Quiz</button></div>`; }
+    </script>
+</body>
+</html>

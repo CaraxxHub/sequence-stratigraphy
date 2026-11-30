@@ -83,6 +83,24 @@
     window.location.href = ROOT + 'index.html';
   }
 
+  // Time lock. A page whose <html> carries data-open-from="<ISO date>" is open to the instructor at once and
+  // to students from that moment. Cards or links with the same attribute are greyed out until then.
+  // Like the rest of this gate it runs in the browser (the visitor's clock decides) and can be bypassed.
+  function lockedFor(user, iso) {
+    if (!iso || (user && user.role === 'Instructor')) return false;
+    var t = new Date(iso);
+    return !isNaN(t.getTime()) && new Date() < t;
+  }
+  function applyLocks(user) {
+    document.querySelectorAll('[data-open-from]').forEach(function (el) {
+      if (el === document.documentElement || !lockedFor(user, el.getAttribute('data-open-from'))) return;
+      el.classList.add('soon');
+      if (el.tagName === 'A') { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); }
+      var label = el.getAttribute('data-open-label');
+      el.querySelectorAll('.module-action').forEach(function (x) { if (label) x.textContent = label; });
+    });
+  }
+
   var isLoginPage = document.documentElement.hasAttribute('data-login-page');
 
   // Hide protected pages until the session is validated (avoids a flash of content).
@@ -97,11 +115,16 @@
         window.location.replace(ROOT + 'index.html?next=' + back + (u && u.expired ? '&expired=1' : ''));
         return;
       }
+      if (lockedFor(u, document.documentElement.getAttribute('data-open-from'))) {
+        window.location.replace(ROOT + 'index.html?locked=1');
+        return;
+      }
       window.SEQ_USER = u;
       var g = document.getElementById('gate-hide'); if (g) g.remove();
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { applyLocks(u); }); else applyLocks(u);
       document.dispatchEvent(new CustomEvent('seq-auth', { detail: u }));
     });
   }
 
-  window.SeqAccess = { validate: validate, login: login, logout: logout, root: ROOT };
+  window.SeqAccess = { validate: validate, login: login, logout: logout, root: ROOT, applyLocks: applyLocks };
 })();
