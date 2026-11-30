@@ -291,7 +291,10 @@ function analyse(M,K){
     // close gaps under 1.5 km, drop slivers under 0.75 km (below the resolution of the diagram)
     let i=0; while(i<nx){ if(!p[i]){ let j=i; while(j<nx&&!p[j])j++; if(i>0&&j<nx&&(j-i)<=6) for(let q=i;q<j;q++)p[q]=1; i=j; } else i++; }
     const r=[]; i=0; while(i<nx){ if(p[i]){ let j=i; while(j<nx&&p[j])j++; if(j-i<3){ for(let q=i;q<j;q++)p[q]=0; } else r.push([i,j-1]); i=j; } else i++; }
-    const v=new Uint8Array(nx); for(let q=0;q<nx;q++) v[q]=(M.dep[k][q]&&!p[q])?1:0;
+    // basinward end of a bar: where the layer thins below a quarter of its greatest marine thickness.
+    // Beyond that point the layer is a film (condensed section) and is not drawn as a bar.
+    for(const rr of r){ let tmax=0; for(let q=rr[0];q<=rr[1];q++){ if(M.env[k][q]!==1) tmax=Math.max(tmax,eff[k][q]-eff[k-1][q]); } const thr=Math.max(M.eps,0.25*tmax); let b=rr[1]; while(b>rr[0]+2&&M.env[k][b]===3&&(eff[k][b]-eff[k-1][b])<thr){ p[b]=0; b--; } rr[1]=b; }
+    const v=new Uint8Array(nx); for(let q=0;q<nx;q++) v[q]=(M.dep[k][q]&&!p[q]&&(eff[k][q]-eff[k-1][q])<=M.eps)?1:0;
     pres.push(p); runs.push(r); vac.push(v);
   }
   return {K,eff,pres,runs,vac};
@@ -330,8 +333,8 @@ function tint(hex,f){ if(!/^#[0-9a-f]{6}$/i.test(hex))return hex; const c=[1,3,5
 const TERM={onlap:['onlap','mrs'],downlap:['downlap','mfs'],offlap:['offlap','su'],truncation:['truncation','wrs'],shore:['ends at the shoreline','muted']};
 function termType(k,r,side,A){ // what ends a preserved layer on its landward (0) or basinward (1) side
   const [a,b]=r, nx=M.nx;
-  if(side===0){ if(a<=1) return null; if(M.dep[k][Math.max(0,a-4)]&&!A.pres[k][Math.max(0,a-4)]) return 'truncation'; if(M.phase[k]==='FR'&&M.x[a]>=M.xs[k-1]-1.5) return 'offlap'; return 'onlap'; }
-  if(b>=nx-2) return null; if(M.dep[k][Math.min(nx-1,b+4)]&&!A.pres[k][Math.min(nx-1,b+4)]) return 'truncation'; return M.env[k][b]===1?'shore':'downlap';
+  if(side===0){ if(a<=1) return null; { const j=Math.max(1,a-4); if(M.dep[k][j]&&!A.pres[k][j]&&(A.eff[k][j]-A.eff[k-1][j])<=M.eps) return 'truncation'; } if(M.phase[k]==='FR'&&M.x[a]>=M.xs[k-1]-1.5) return 'offlap'; return 'onlap'; }
+  if(b>=nx-2) return null; { const j=Math.min(nx-1,b+4); if(M.dep[k][j]&&!A.pres[k][j]&&(A.eff[k][j]-A.eff[k-1][j])<=M.eps) return 'truncation'; } return M.env[k][b]===1?'shore':'downlap';
 }
 function layout(){
   const W=cv.clientWidth, N=M.N, fs=W>1350?1.3:(W>1050?1.15:1), left=Math.round(50*fs), strip=W>900?Math.round(178*fs):(W>620?124:0), right=strip?strip+14:14;
@@ -375,7 +378,7 @@ function drawSection(A,K,hi){
   }
   // time lines
   ctx.strokeStyle=css.ink; ctx.globalAlpha=.78; ctx.lineWidth=st.zoom>1?1.3:1; ctx.lineJoin='round';
-  for(let k=1;k<=K;k++){ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(e[k][i]-e[k-1][i]>M.eps*.5){ if(!on){ctx.moveTo(X(x[i]),Y(e[k][i]));on=true;} else ctx.lineTo(X(x[i]),Y(e[k][i])); } else on=false; } ctx.stroke(); }
+  for(let k=1;k<=K;k++){ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(A.pres[k][i]){ if(!on){ctx.moveTo(X(x[i]),Y(e[k][i]));on=true;} else ctx.lineTo(X(x[i]),Y(e[k][i])); } else on=false; } ctx.stroke(); }
   ctx.globalAlpha=1;
   // sea
   const s=M.sl[K]; ctx.beginPath(); let on=false,first=0;
@@ -386,7 +389,7 @@ function drawSection(A,K,hi){
   if(st.terms){ for(let k=1;k<=K;k++) for(const r of A.runs[k]) for(const side of [0,1]){ const tp=termType(k,r,side,A); if(!tp||tp==='shore')continue; const i=r[side]; ctx.beginPath(); ctx.arc(X(x[i]),Y(e[k][i]),3.4*(G.fs||1),0,7); ctx.fillStyle=css[TERM[tp][1]]; ctx.fill(); ctx.lineWidth=1.2; ctx.strokeStyle=css.panel; ctx.stroke(); } }
   // highlighted layer: same colour as its bar in the Wheeler diagram, ends marked and named
   if(hi&&hi>=1&&hi<=K){ ctx.beginPath(); let any=false;
-    for(let i=0;i<nx-1;i++){ const a=e[hi][i]-e[hi-1][i], b=e[hi][i+1]-e[hi-1][i+1]; if(a<=1e-4&&b<=1e-4)continue; any=true; ctx.moveTo(X(x[i]),Y(e[hi][i])); ctx.lineTo(X(x[i+1]),Y(e[hi][i+1])); ctx.lineTo(X(x[i+1]),Y(e[hi-1][i+1])); ctx.lineTo(X(x[i]),Y(e[hi-1][i])); ctx.closePath(); }
+    for(let i=0;i<nx-1;i++){ if(!A.pres[hi][i]||!A.pres[hi][i+1])continue; any=true; ctx.moveTo(X(x[i]),Y(e[hi][i])); ctx.lineTo(X(x[i+1]),Y(e[hi][i+1])); ctx.lineTo(X(x[i+1]),Y(e[hi-1][i+1])); ctx.lineTo(X(x[i]),Y(e[hi-1][i])); ctx.closePath(); }
     if(any){ ctx.fillStyle=css.hi; ctx.globalAlpha=.92; ctx.fill(); ctx.globalAlpha=1; }
     for(const r of (A.runs[hi]||[])){ const [a,b]=r; for(const lev of [hi,hi-1]){ ctx.beginPath(); for(let i=a;i<=b;i++){ const px=X(x[i]),py=Y(e[lev][i]); i===a?ctx.moveTo(px,py):ctx.lineTo(px,py);} ctx.lineWidth=lev===hi?2.6:1.4; ctx.strokeStyle=css.ink; ctx.stroke(); } }
     G.endTags=[];
@@ -431,7 +434,7 @@ function drawWheeler(A,K,o={}){
   // legend
   let lx=left, ly=whTop+whH+38*(G.fs||1); const sw=(c,l,h)=>{ if(h==='d'){ctx.beginPath();ctx.arc(lx+8,ly-4,5,0,7);ctx.fillStyle=c;ctx.fill();} else if(h){ctx.strokeStyle=css.rule;ctx.strokeRect(lx+.5,ly-9.5,16,11); if(h==='v')hatch(lx,ly-10,17,12,css.muted);} else {ctx.fillStyle=c;ctx.fillRect(lx,ly-10,17,12);} txt(l,lx+22,ly,{s:12}); lx+=ctx.measureText(l).width+40; };
   if(st.colorBy==='facies'||true){ sw(css.fluvial,'coastal plain and river'); sw(css.shore,'shoreface'); sw(css.offshore,'offshore mud'); }
-  if(G.W>700){ sw(null,'nothing laid down','n'); sw(null,'laid down, later eroded','v'); }
+  if(G.W>700){ sw(null,'nothing, or only a film, laid down','n'); sw(null,'laid down, later eroded','v'); }
   if(st.terms){ lx=left; ly+=22*(G.fs||1); txt('Terminations:',lx,ly,{s:12,w:600}); lx+=ctx.measureText('Terminations:').width+14; for(const t of ['onlap','offlap','downlap','truncation']) sw(css[TERM[t][1]],TERM[t][0],'d'); }
 }
 function drawTraj(K){ const {X,T}=G; ctx.save(); ctx.beginPath(); ctx.rect(G.left,G.whTop-2,G.pw,G.whH+4); ctx.clip(); const p=(w,c)=>{ ctx.beginPath(); for(let k=0;k<=K;k++){ const px=X(M.xs[k]),py=T(k); k?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; p(4.6,css.panel); p(2.2,css.ink);
