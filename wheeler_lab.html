@@ -13,7 +13,7 @@
   --bg:#F3F5F8; --panel:#FFFFFF; --ink:#14202E; --muted:#566373; --rule:#D3DAE2; --accent:#04316A; --accent-ink:#FFFFFF;
   --good:#1B7F4B; --bad:#B3261E;
   --fluvial:#8DB870; --shore:#F1CB5B; --offshore:#9FB4C9; --substrate:#D8D1C4; --sea:rgba(52,128,196,.20);
-  --su:#D7263D; --bsfr:#E67E14; --cc:#A4189C; --mrs:#1565C0; --mfs:#00796B; --wrs:#6D4C41;
+  --hi:#FF6A00; --su:#D7263D; --bsfr:#E67E14; --cc:#A4189C; --mrs:#1565C0; --mfs:#00796B; --wrs:#6D4C41;
   --display:"Merriweather",Georgia,serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -21,19 +21,19 @@
     --bg:#0D1520; --panel:#141E2C; --ink:#E7EDF4; --muted:#9BA9B9; --rule:#2B3849; --accent:#8CBBF5; --accent-ink:#0D1520;
     --good:#5CCB8E; --bad:#FF8A80;
     --fluvial:#6F9C58; --shore:#D8B24B; --offshore:#6F88A2; --substrate:#3B4048; --sea:rgba(90,160,225,.22);
-    --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
+    --hi:#FFA347; --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0D1520; --panel:#141E2C; --ink:#E7EDF4; --muted:#9BA9B9; --rule:#2B3849; --accent:#8CBBF5; --accent-ink:#0D1520;
   --good:#5CCB8E; --bad:#FF8A80;
   --fluvial:#6F9C58; --shore:#D8B24B; --offshore:#6F88A2; --substrate:#3B4048; --sea:rgba(90,160,225,.22);
-  --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
+  --hi:#FFA347; --su:#FF5D6E; --bsfr:#FFA447; --cc:#E06BD8; --mrs:#6FAEF5; --mfs:#3CC2B0; --wrs:#C49A86; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
-.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:1560px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:14px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
 .eyebrow a{color:inherit}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -75,6 +75,19 @@ label.sl span.k{flex:0 0 13em;font-weight:600}
 label.sl output{font-variant-numeric:tabular-nums;min-width:5ch;text-align:right;color:var(--muted)}
 footer{color:var(--muted);font-size:13px;max-width:100ch}
 [hidden]{display:none!important}
+.view{margin-top:12px;border-top:1px solid var(--rule);padding-top:12px;gap:8px 14px}
+.view .lab{color:var(--muted);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:600 14px var(--body);padding:7px 12px;border:0;border-right:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+#pan{flex:1 1 160px;max-width:260px}
+body.present .wrap{max-width:none;padding:8px 14px 10px;gap:8px}
+body.present #lead, body.present aside, body.present footer, body.present h1, body.present .eyebrow a{color:inherit}
+.eyebrow{display:none}
+body.present .below{order:1;grid-template-columns:minmax(0,1fr)} body.present .fig{order:2;padding:6px}
+body.present header{order:0} body.present .card{padding:8px 12px} body.present .card h2{display:none}
+body.present .say{min-height:2.9em;margin-top:6px} body.present .view{margin-top:6px;padding-top:6px}
 </style>
 </head>
 <body>
@@ -142,10 +155,14 @@ footer{color:var(--muted);font-size:13px;max-width:100ch}
         <div class="row" style="margin-top:6px"><button class="btn" id="xreset">Back to the reference run</button></div>
         <p class="say" id="xsay" aria-live="polite"></p>
       </div>
-      <div class="row" style="margin-top:12px;border-top:1px solid var(--rule);padding-top:12px">
-        <span style="color:var(--muted);font-weight:600">Colour the section by</span>
-        <button class="btn" id="cfac" aria-pressed="true">Environment</button>
-        <button class="btn" id="cage" aria-pressed="false">Age</button>
+      <div class="row view">
+        <span class="lab">Zoom</span>
+        <span class="seg" id="zoomseg"><button data-z="1" aria-pressed="true">Whole</button><button data-z="2" aria-pressed="false">2×</button><button data-z="3" aria-pressed="false">3×</button><button data-z="4" aria-pressed="false">4×</button></span>
+        <input type="range" id="pan" min="0" max="100" step="1" value="50" aria-label="Move the zoom window along the section" hidden>
+        <span class="lab">Colour</span>
+        <span class="seg"><button id="cfac" aria-pressed="true">Environment</button><button id="cage" aria-pressed="false">Age</button></span>
+        <button class="btn" id="terms" aria-pressed="false">Terminations</button>
+        <button class="btn" id="pres" aria-pressed="false">Presentation view</button>
       </div>
     </section>
     <aside class="card">
@@ -262,7 +279,7 @@ const SURF_INFO={
 };
 const ORDER=['BSFR','SU','CC','MRS','WRS','MFS'];
 const st={tab:'watch',K:30,play:false,colorBy:'facies',hoverK:null,P:{supply:1,amp:20},
-  show:{BSFR:true,SU:true,CC:true,MRS:true,WRS:true,MFS:true},focus:null,quiz:null,build:null};
+  show:{BSFR:true,SU:true,CC:true,MRS:true,WRS:true,MFS:true},focus:null,quiz:null,build:null,zoom:1,cx:50,terms:false,present:false,hoverSec:false};
 let M,FIN,SF,G={},css={};
 
 /* ---------- analysis ---------- */
@@ -305,22 +322,38 @@ function surfaces(M,A){
 function compute(){ M=runModel(st.P); FIN=analyse(M,M.N); SF=surfaces(M,FIN); }
 
 /* ---------- drawing ---------- */
-function readCss(){ const s=getComputedStyle(document.documentElement); for(const k of ['bg','panel','ink','muted','rule','accent','fluvial','shore','offshore','substrate','sea','su','bsfr','cc','mrs','mfs','wrs','good','bad']) css[k]=s.getPropertyValue('--'+k).trim(); }
+function readCss(){ const s=getComputedStyle(document.documentElement); for(const k of ['hi','bg','panel','ink','muted','rule','accent','fluvial','shore','offshore','substrate','sea','su','bsfr','cc','mrs','mfs','wrs','good','bad']) css[k]=s.getPropertyValue('--'+k).trim(); }
 const surfCol=t=>css[t.toLowerCase()];
 function ageCol(k,N){ const stops=[[38,52,130],[34,140,150],[120,190,110],[245,214,90]], f=Math.max(0,Math.min(1,(k-1)/(N-1)))*(stops.length-1), a=Math.floor(Math.min(f,stops.length-1.001)), u=f-a, c=stops[a].map((v,j)=>Math.round(v+(stops[a+1][j]-v)*u)); return `rgb(${c[0]},${c[1]},${c[2]})`; }
+function viewWin(){ const w=M.L/st.zoom; let a=st.cx-w/2; a=Math.max(0,Math.min(M.L-w,a)); return [a,a+w]; }
+function tint(hex,f){ if(!/^#[0-9a-f]{6}$/i.test(hex))return hex; const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)), t=f>0?255:0, q=Math.abs(f); return 'rgb('+c.map(v=>Math.round(v+(t-v)*q)).join(',')+')'; }
+const TERM={onlap:['onlap','mrs'],downlap:['downlap','mfs'],offlap:['offlap','su'],truncation:['truncation','wrs'],shore:['ends at the shoreline','muted']};
+function termType(k,r,side,A){ // what ends a preserved layer on its landward (0) or basinward (1) side
+  const [a,b]=r, nx=M.nx;
+  if(side===0){ if(a<=1) return null; if(M.dep[k][Math.max(0,a-4)]&&!A.pres[k][Math.max(0,a-4)]) return 'truncation'; if(M.phase[k]==='FR'&&M.x[a]>=M.xs[k-1]-1.5) return 'offlap'; return 'onlap'; }
+  if(b>=nx-2) return null; if(M.dep[k][Math.min(nx-1,b+4)]&&!A.pres[k][Math.min(nx-1,b+4)]) return 'truncation'; return M.env[k][b]===1?'shore':'downlap';
+}
 function layout(){
-  const W=cv.clientWidth, N=M.N, left=50, strip=W>900?178:(W>620?124:0), right=strip?strip+14:14;
-  const pw=W-left-right, secTop=26, secH=Math.round(Math.max(190,Math.min(310,pw*0.30)));
-  const rowH=Math.max(8,Math.min(12.5,Math.round(pw*0.36/N*2)/2)), whTop=secTop+secH+50, whH=rowH*N, H=whTop+whH+58;
-  let zTop=-1e9,zBot=1e9; for(let k=0;k<=N;k++){zTop=Math.max(zTop,M.sl[k]);} zTop+=7; zTop=Math.max(zTop,M.tops[N][Math.round(8/M.dx)]+2);
-  for(let i=0;i<M.nx;i++) zBot=Math.min(zBot,M.tops[N][i]); zBot=Math.max(zBot,-64)-3;
-  G={W,H,N,left,pw,strip,secTop,secH,rowH,whTop,whH,zTop,zBot,
-    X:x=>left+x/M.L*pw, Y:z=>secTop+(zTop-z)/(zTop-zBot)*secH, T:t=>whTop+whH-t*rowH,
-    invX:px=>(px-left)/pw*M.L, invT:py=>(whTop+whH-py)/rowH};
+  const W=cv.clientWidth, N=M.N, fs=W>1350?1.3:(W>1050?1.15:1), left=Math.round(50*fs), strip=W>900?Math.round(178*fs):(W>620?124:0), right=strip?strip+14:14;
+  const pw=W-left-right, secTop=Math.round(28*fs); let secH,rowH;
+  if(st.present){ const R=Math.max(430,window.innerHeight-$('.fig').getBoundingClientRect().top-window.scrollY*0-26-secTop-Math.round((st.terms?146:124)*fs)); rowH=Math.max(8,Math.floor(R*0.50/N*2)/2); secH=Math.round(R-rowH*N); }
+  else { secH=Math.round(Math.max(230,Math.min(450,pw*0.40))); rowH=Math.max(9,Math.min(15,Math.round(pw*0.42/N*2)/2)); }
+  const whTop=secTop+secH+Math.round(54*fs), whH=rowH*N, H=whTop+whH+Math.round((st.terms?84:62)*fs);
+  const [xa,xb]=viewWin(), i0=Math.max(0,Math.round(xa/M.dx)), i1=Math.min(M.nx-1,Math.round(xb/M.dx));
+  // vertical window: fit the deposits that lie inside the horizontal window
+  let zTop=-1e9,zBot=1e9,any=false; const e0=FIN.eff[0], eN=FIN.eff[N];
+  for(let i=i0;i<=i1;i++){ if(eN[i]-e0[i]>0.3){ any=true; zTop=Math.max(zTop,eN[i]); zBot=Math.min(zBot,e0[i]); } }
+  if(!any){ zTop=M.z0[i0]; zBot=M.z0[i1]; }
+  let slmax=-1e9; for(let k=0;k<=N;k++) slmax=Math.max(slmax,M.sl[k]); if(M.z0[i1]<slmax) zTop=Math.max(zTop,Math.min(slmax+1,zTop+14));
+  const pad=Math.max(2,(zTop-zBot)*0.06); zTop+=pad; zBot-=pad;
+  const sx=pw/(xb-xa);
+  G={W,H,N,fs,left,pw,strip,secTop,secH,rowH,whTop,whH,zTop,zBot,xa,xb,sx,
+    X:x=>left+(x-xa)*sx, Y:z=>secTop+(zTop-z)/(zTop-zBot)*secH, T:t=>whTop+whH-t*rowH,
+    invX:px=>xa+(px-left)/sx, invT:py=>(whTop+whH-py)/rowH, invY:py=>zTop-(py-secTop)/secH*(zTop-zBot)};
   const dpr=window.devicePixelRatio||1; cv.style.height=H+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-function txt(s,x,y,o={}){ ctx.font=(o.w||500)+' '+(o.s||12)+'px Inter,system-ui,sans-serif'; ctx.fillStyle=o.c||css.muted; ctx.textAlign=o.a||'left'; ctx.textBaseline=o.b||'alphabetic'; ctx.fillText(s,x,y); }
-function tagTxt(s,x,y,col,a){ ctx.font='700 11px Inter,system-ui,sans-serif'; const w=ctx.measureText(s).width+8, x0=a==='right'?x-w:x; ctx.fillStyle=css.panel; ctx.globalAlpha=.92; ctx.fillRect(x0,y-8,w,16); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(s,x0+4,y+.5); }
+function txt(s,x,y,o={}){ ctx.font=(o.w||500)+' '+((o.s||12)*(G.fs||1))+'px Inter,system-ui,sans-serif'; ctx.fillStyle=o.c||css.muted; ctx.textAlign=o.a||'left'; ctx.textBaseline=o.b||'alphabetic'; ctx.fillText(s,x,y); }
+function tagTxt(s,x,y,col,a){ const f=G.fs||1; ctx.font='700 '+(11.5*f)+'px Inter,system-ui,sans-serif'; const w=ctx.measureText(s).width+8, x0=a==='right'?x-w:x; ctx.fillStyle=css.panel; ctx.globalAlpha=.94; ctx.fillRect(x0,y-9*f,w,18*f); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(s,x0+4,y+.5); }
 function maskLine(mask,zf,col,o={}){ // polyline over masked columns, with a halo so it reads on any fill
   const {X,Y}=G; const pass=(w,c,dash)=>{ ctx.beginPath(); let on=false; for(let i=0;i<M.nx;i++){ if(mask[i]&&(!o.only||o.only[i])){ const px=X(M.x[i]),py=Y(zf(i)); if(!on){ctx.moveTo(px,py);on=true;} else ctx.lineTo(px,py);} else on=false; } ctx.lineWidth=w; ctx.strokeStyle=c; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
   pass((o.w||2.6)+2.4,css.panel); pass(o.w||2.6,col,o.dash);
@@ -337,11 +370,11 @@ function drawSection(A,K,hi){
       ctx.beginPath(); let any=false;
       for(let i=0;i<nx-1;i++){ if(M.env[k][i]!==en)continue; const a=e[k][i]-e[k-1][i], b=e[k][i+1]-e[k-1][i+1]; if(a<=1e-4&&b<=1e-4)continue; any=true;
         ctx.moveTo(X(x[i]),Y(e[k][i])); ctx.lineTo(X(x[i+1]),Y(e[k][i+1])); ctx.lineTo(X(x[i+1]),Y(e[k-1][i+1])); ctx.lineTo(X(x[i]),Y(e[k-1][i])); ctx.closePath(); }
-      if(!any)continue; const c=st.colorBy==='age'?ageCol(k,M.N):envCol[en]; ctx.fillStyle=c; ctx.strokeStyle=c; ctx.lineWidth=.7; ctx.fill(); ctx.stroke();
+      if(!any)continue; const c=st.colorBy==='age'?ageCol(k,M.N):tint(envCol[en],k%2?0.10:-0.07); ctx.fillStyle=c; ctx.strokeStyle=c; ctx.lineWidth=.7; ctx.fill(); ctx.stroke();
     }
   }
   // time lines
-  ctx.strokeStyle=css.ink; ctx.globalAlpha=.42; ctx.lineWidth=.8;
+  ctx.strokeStyle=css.ink; ctx.globalAlpha=.78; ctx.lineWidth=st.zoom>1?1.3:1; ctx.lineJoin='round';
   for(let k=1;k<=K;k++){ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(e[k][i]-e[k-1][i]>M.eps*.5){ if(!on){ctx.moveTo(X(x[i]),Y(e[k][i]));on=true;} else ctx.lineTo(X(x[i]),Y(e[k][i])); } else on=false; } ctx.stroke(); }
   ctx.globalAlpha=1;
   // sea
@@ -349,17 +382,23 @@ function drawSection(A,K,hi){
   for(let i=0;i<nx;i++){ if(e[K][i]<s){ if(!on){on=true;first=i;ctx.moveTo(X(x[i]),Y(s));} } }
   if(on){ ctx.lineTo(X(M.L),Y(s)); for(let i=nx-1;i>=first;i--) ctx.lineTo(X(x[i]),Y(Math.min(e[K][i],s))); ctx.closePath(); ctx.fillStyle=css.sea; ctx.fill();
     ctx.beginPath(); ctx.moveTo(X(x[first]),Y(s)); ctx.lineTo(X(M.L),Y(s)); ctx.strokeStyle=css.mrs; ctx.globalAlpha=.6; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1; }
-  // highlighted layer
+  // every termination, as a dot coloured by type
+  if(st.terms){ for(let k=1;k<=K;k++) for(const r of A.runs[k]) for(const side of [0,1]){ const tp=termType(k,r,side,A); if(!tp||tp==='shore')continue; const i=r[side]; ctx.beginPath(); ctx.arc(X(x[i]),Y(e[k][i]),3.4*(G.fs||1),0,7); ctx.fillStyle=css[TERM[tp][1]]; ctx.fill(); ctx.lineWidth=1.2; ctx.strokeStyle=css.panel; ctx.stroke(); } }
+  // highlighted layer: same colour as its bar in the Wheeler diagram, ends marked and named
   if(hi&&hi>=1&&hi<=K){ ctx.beginPath(); let any=false;
     for(let i=0;i<nx-1;i++){ const a=e[hi][i]-e[hi-1][i], b=e[hi][i+1]-e[hi-1][i+1]; if(a<=1e-4&&b<=1e-4)continue; any=true; ctx.moveTo(X(x[i]),Y(e[hi][i])); ctx.lineTo(X(x[i+1]),Y(e[hi][i+1])); ctx.lineTo(X(x[i+1]),Y(e[hi-1][i+1])); ctx.lineTo(X(x[i]),Y(e[hi-1][i])); ctx.closePath(); }
-    if(any){ ctx.fillStyle=css.accent; ctx.globalAlpha=.55; ctx.fill(); ctx.globalAlpha=1; }
-    for(const [a,b] of (A.runs[hi]||[])){ ctx.beginPath(); for(let i=a;i<=b;i++){ const px=X(x[i]),py=Y(e[hi][i]); i===a?ctx.moveTo(px,py):ctx.lineTo(px,py);} ctx.lineWidth=2.4; ctx.strokeStyle=css.accent; ctx.stroke(); }
-  }
+    if(any){ ctx.fillStyle=css.hi; ctx.globalAlpha=.92; ctx.fill(); ctx.globalAlpha=1; }
+    for(const r of (A.runs[hi]||[])){ const [a,b]=r; for(const lev of [hi,hi-1]){ ctx.beginPath(); for(let i=a;i<=b;i++){ const px=X(x[i]),py=Y(e[lev][i]); i===a?ctx.moveTo(px,py):ctx.lineTo(px,py);} ctx.lineWidth=lev===hi?2.6:1.4; ctx.strokeStyle=css.ink; ctx.stroke(); } }
+    G.endTags=[];
+    for(const r of (A.runs[hi]||[])) for(const side of [0,1]){ const tp=termType(hi,r,side,A); if(!tp)continue; const i=r[side], px=X(x[i]), py=Y(e[hi][i]); if(px<left-2||px>left+pw+2)continue;
+      ctx.beginPath(); ctx.arc(px,py,6.5*(G.fs||1),0,7); ctx.fillStyle=css.panel; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=css[TERM[tp][1]]; ctx.stroke(); G.endTags.push([TERM[tp][0],px,py,css[TERM[tp][1]],side]); }
+  } else G.endTags=[];
   ctx.restore();
+  for(const [l,px,py,c,side] of (G.endTags||[])){ const yy=Math.max(secTop+12,py-18*(G.fs||1)); tagTxt(l,side?Math.min(px+6,left+pw-4):Math.max(px-6,left+4),yy,c,side?(px+6+90>left+pw?'right':'left'):(px-6-90<left?'left':'right')); }
   // frame and axes
   ctx.strokeStyle=css.rule; ctx.lineWidth=1; ctx.strokeRect(left+.5,secTop+.5,pw-1,secH-1);
-  txt('Landward',left+6,secTop-9,{w:600}); txt('Basinward',left+pw-6,secTop-9,{w:600,a:'right'}); txt('Cross-section: where the rock is',left+pw/2,secTop-9,{a:'center',w:600,c:css.ink});
-  const zr=G.zTop-G.zBot, stp=zr>70?20:10; for(let z=Math.ceil(G.zBot/stp)*stp;z<=G.zTop;z+=stp){ txt(z+' m',left-6,Y(z),{a:'right',b:'middle',s:11}); }
+  txt('◀ Landward',left+2,secTop-9,{w:600}); txt('Basinward ▶',left+pw-2,secTop-9,{w:600,a:'right'}); txt('Cross-section: where the rock is',left+pw/2,secTop-9,{a:'center',w:700,c:css.ink,s:13});
+  const zr=G.zTop-G.zBot, stp=zr>70?20:(zr>32?10:5); for(let z=Math.ceil(G.zBot/stp)*stp;z<=G.zTop;z+=stp){ txt(z+' m',left-6,Y(z),{a:'right',b:'middle',s:11}); }
 }
 function drawSurfSection(list){
   ctx.save(); ctx.beginPath(); ctx.rect(G.left,G.secTop,G.pw,G.secH); ctx.clip();
@@ -374,32 +413,35 @@ function hatch(x0,y0,w,h,col){ ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,w,h);
 function drawWheeler(A,K,o={}){
   const {X,T,left,pw,whTop,whH,rowH,N}=G, nx=M.nx, x=M.x, hw=M.dx/2;
   ctx.fillStyle=css.panel; ctx.fillRect(left,whTop,pw,whH);
-  const envCol=[null,css.fluvial,css.shore,css.offshore];
+  const envCol=[null,css.fluvial,css.shore,css.offshore], sxx=G.sx;
   const rows=o.rows||null;
+  ctx.save(); ctx.beginPath(); ctx.rect(left,whTop,pw,whH); ctx.clip();
   for(let k=1;k<=K;k++){ if(rows&&!rows.has(k))continue; const y=T(k);
-    for(const [a,b] of A.runs[k]){ let i=a; while(i<=b){ let j=i; const en=M.env[k][i]; while(j<=b&&M.env[k][j]===en)j++; ctx.fillStyle=envCol[en]; ctx.fillRect(X(x[i])-hw*pw/M.L, y+.5, (x[j-1]-x[i]+M.dx)*pw/M.L, rowH-1); i=j; } }
-    if(o.vac!==false){ let i=0; while(i<nx){ if(A.vac[k][i]){ let j=i; while(j<nx&&A.vac[k][j])j++; if(j-i>=3) hatch(X(x[i]),y+.5,(x[j-1]-x[i])*pw/M.L,rowH-1,css.muted); i=j; } else i++; } }
+    for(const [a,b] of A.runs[k]){ let i=a; while(i<=b){ let j=i; const en=M.env[k][i]; while(j<=b&&M.env[k][j]===en)j++; ctx.fillStyle=(o.hi===k)?css.hi:envCol[en]; ctx.fillRect(X(x[i])-hw*sxx, y+.5, (x[j-1]-x[i]+M.dx)*sxx, rowH-1); i=j; } if(o.hi===k){ ctx.lineWidth=2; ctx.strokeStyle=css.ink; ctx.strokeRect(X(x[a])-hw*sxx, y+.5, (x[b]-x[a]+M.dx)*sxx, rowH-1); } }
+    if(o.vac!==false){ let i=0; while(i<nx){ if(A.vac[k][i]){ let j=i; while(j<nx&&A.vac[k][j])j++; if(j-i>=3) hatch(X(x[i]),y+.5,(x[j-1]-x[i])*sxx,rowH-1,css.muted); i=j; } else i++; } }
   }
+  ctx.restore();
   ctx.strokeStyle=css.rule; ctx.lineWidth=1; ctx.globalAlpha=.6; ctx.beginPath(); for(let k=0;k<=N;k+=5){ ctx.moveTo(left,T(k)+.5); ctx.lineTo(left+pw,T(k)+.5);} ctx.stroke(); ctx.globalAlpha=1;
   ctx.strokeRect(left+.5,whTop+.5,pw-1,whH-1);
   for(let k=0;k<=N;k+=5) txt(String(k),left-6,T(k),{a:'right',b:'middle',s:11});
   ctx.save(); ctx.translate(13,whTop+whH/2); ctx.rotate(-Math.PI/2); txt('Time step',0,0,{a:'center',w:600}); ctx.restore();
-  for(let d=0;d<=M.L;d+=10){ txt(String(d),X(d),whTop-8,{a:'center',s:11}); ctx.beginPath(); ctx.moveTo(X(d)+.5,whTop-4); ctx.lineTo(X(d)+.5,whTop); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(d)+.5,G.secTop+G.secH); ctx.lineTo(X(d)+.5,G.secTop+G.secH+4); ctx.stroke(); }
-  txt('Distance (km)',left+pw/2,whTop-26,{a:'center',w:600});
-  txt('Wheeler diagram: when it was laid down',left+pw/2,whTop+whH+18,{a:'center',w:600,c:css.ink});
+  const dstep=st.zoom>=3?5:10; for(let d=Math.ceil(G.xa/dstep)*dstep;d<=G.xb+1e-6;d+=dstep){ txt(String(d),X(d),whTop-8,{a:'center',s:11}); ctx.beginPath(); ctx.moveTo(X(d)+.5,whTop-4); ctx.lineTo(X(d)+.5,whTop); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(d)+.5,G.secTop+G.secH); ctx.lineTo(X(d)+.5,G.secTop+G.secH+4); ctx.stroke(); }
+  txt('Distance (km)',left+pw/2,whTop-26*(G.fs||1),{a:'center',w:600});
+  txt('Wheeler diagram: when it was laid down',left+pw/2,whTop+whH+18*(G.fs||1),{a:'center',w:700,c:css.ink,s:13});
   // legend
-  let lx=left, ly=whTop+whH+34; const sw=(c,l,h)=>{ if(h){ctx.strokeStyle=css.rule;ctx.strokeRect(lx+.5,ly-9.5,16,11); if(h==='v')hatch(lx,ly-10,17,12,css.muted);} else {ctx.fillStyle=c;ctx.fillRect(lx,ly-10,17,12);} txt(l,lx+22,ly,{s:11.5}); lx+=ctx.measureText(l).width+40; };
+  let lx=left, ly=whTop+whH+38*(G.fs||1); const sw=(c,l,h)=>{ if(h==='d'){ctx.beginPath();ctx.arc(lx+8,ly-4,5,0,7);ctx.fillStyle=c;ctx.fill();} else if(h){ctx.strokeStyle=css.rule;ctx.strokeRect(lx+.5,ly-9.5,16,11); if(h==='v')hatch(lx,ly-10,17,12,css.muted);} else {ctx.fillStyle=c;ctx.fillRect(lx,ly-10,17,12);} txt(l,lx+22,ly,{s:12}); lx+=ctx.measureText(l).width+40; };
   if(st.colorBy==='facies'||true){ sw(css.fluvial,'coastal plain and river'); sw(css.shore,'shoreface'); sw(css.offshore,'offshore mud'); }
   if(G.W>700){ sw(null,'nothing laid down','n'); sw(null,'laid down, later eroded','v'); }
+  if(st.terms){ lx=left; ly+=22*(G.fs||1); txt('Terminations:',lx,ly,{s:12,w:600}); lx+=ctx.measureText('Terminations:').width+14; for(const t of ['onlap','offlap','downlap','truncation']) sw(css[TERM[t][1]],TERM[t][0],'d'); }
 }
-function drawTraj(K){ const {X,T}=G; const p=(w,c)=>{ ctx.beginPath(); for(let k=0;k<=K;k++){ const px=X(M.xs[k]),py=T(k); k?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; p(4.6,css.panel); p(2.2,css.ink);
-  if(K>=3){ const k=Math.min(K,4); tagTxt('shoreline',X(M.xs[k])+8,T(k)-G.rowH*.5,css.ink); } }
+function drawTraj(K){ const {X,T}=G; ctx.save(); ctx.beginPath(); ctx.rect(G.left,G.whTop-2,G.pw,G.whH+4); ctx.clip(); const p=(w,c)=>{ ctx.beginPath(); for(let k=0;k<=K;k++){ const px=X(M.xs[k]),py=T(k); k?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; p(4.6,css.panel); p(2.2,css.ink);
+  if(K>=3){ const k=Math.min(K,4); tagTxt('shoreline',X(M.xs[k])+8,T(k)-G.rowH*.5,css.ink); } ctx.restore(); }
 function drawSurfWheeler(list){
-  const {X,T,rowH,pw}=G, nx=M.nx, x=M.x;
+  const {X,T,rowH,pw}=G, nx=M.nx, x=M.x; ctx.save(); ctx.beginPath(); ctx.rect(G.left,G.whTop-2,G.pw,G.whH+4); ctx.clip(); try{
   for(const sf of list){ const col=surfCol(sf.type);
     if(sf.type==='SU'){
       ctx.fillStyle=col; ctx.globalAlpha=.16; let xa=null,xb=null,ymid=0,n=0;
-      for(let i=0;i<nx;i++){ if(!sf.mask[i])continue; const y1=T(sf.r2[i]), y0=T(sf.r1[i]); ctx.fillRect(X(x[i])-M.dx*pw/M.L/2,y1,M.dx*pw/M.L+.6,y0-y1); if(xa===null)xa=x[i]; xb=x[i]; ymid+=(y0+y1)/2; n++; }
+      for(let i=0;i<nx;i++){ if(!sf.mask[i])continue; const y1=T(sf.r2[i]), y0=T(sf.r1[i]); ctx.fillRect(X(x[i])-M.dx*G.sx/2,y1,M.dx*G.sx+.6,y0-y1); if(xa===null)xa=x[i]; xb=x[i]; ymid+=(y0+y1)/2; n++; }
       ctx.globalAlpha=1;
       const edge=(f)=>{ const pass=(w,c)=>{ ctx.beginPath(); let on=false,py0=0; for(let i=0;i<nx;i++){ if(sf.mask[i]){ const px=X(x[i]),py=T(f(i)); if(!on){ctx.moveTo(px,py);on=true;} else { if(py!==py0)ctx.lineTo(px,py0); ctx.lineTo(px,py);} py0=py; } else on=false; } ctx.lineWidth=w; ctx.strokeStyle=c; ctx.stroke(); }; pass(4.4,css.panel); pass(2.2,col); };
       edge(i=>sf.r2[i]); edge(i=>sf.r1[i]);
@@ -411,9 +453,10 @@ function drawSurfWheeler(list){
       const y=T(sf.k); const seg=(mask,dash,w)=>{ const pass=(ww,c,d)=>{ ctx.beginPath(); let on=false; for(let i=0;i<nx;i++){ if(mask[i]){ if(!on){ctx.moveTo(X(x[i]),y);on=true;} else ctx.lineTo(X(x[i]),y);} else on=false; } ctx.lineWidth=ww; ctx.strokeStyle=c; ctx.setLineDash(d||[]); ctx.stroke(); ctx.setLineDash([]); }; pass(w+2.4,css.panel); pass(w,col,dash); };
       seg(sf.marine,null,2.6); if(sf.type==='MRS'||sf.type==='MFS'){ const land=sf.mask.map((v,i)=>v&&!sf.marine[i]?1:0); seg(land,[2,4],2); }
       let li=-1; for(let i=nx-1;i>=0;i--) if(sf.mask[i]){li=i;break;}
-      if(li>=0){ const same=list.filter(q=>q.k===sf.k&&q.type!=='SU'&&q.type!=='WRS'); const idx=same.indexOf(sf); tagTxt(sf.type,Math.min(X(x[li])+6,G.left+G.pw-34-idx*40)+idx*40,y-9,col); }
+      if(li>=0){ const same=list.filter(q=>q.k===sf.k&&q.type!=='SU'&&q.type!=='WRS'); const idx=same.indexOf(sf); tagTxt(sf.type,Math.min(X(x[li])+6,G.left+G.pw-48*(G.fs||1)-idx*44)+idx*44,y-10*(G.fs||1),col); }
     }
   }
+  } finally { ctx.restore(); }
 }
 function drawStrip(K,showEvents){
   if(!G.strip)return; const {T,left,pw,whTop,whH,strip,N}=G, x0=left+pw+14, bw=10, cx0=x0+bw+10, cw=strip-bw-16;
@@ -431,7 +474,7 @@ function drawStrip(K,showEvents){
   if(showEvents){ for(const sf of showEvents){ if(sf.k==null)continue; const y=T(sf.k); ctx.beginPath(); ctx.moveTo(cx0,y); ctx.lineTo(cx0+cw,y); ctx.strokeStyle=surfCol(sf.type); ctx.lineWidth=1.4; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]); } }
 }
 function guides(k,A){ // vertical projection of a layer's limits from the section to its row
-  const {X,T,secTop,secH,rowH}=G; ctx.save(); ctx.strokeStyle=css.accent; ctx.lineWidth=1.3; ctx.setLineDash([4,4]);
+  const {X,T,secTop,secH,rowH}=G; ctx.save(); ctx.beginPath(); ctx.rect(G.left,secTop,G.pw,G.whTop+G.whH-secTop); ctx.clip(); ctx.strokeStyle=css.ink; ctx.lineWidth=1.5; ctx.setLineDash([5,4]);
   for(const [a,b] of A.runs[k]||[]){ for(const i of [a,b]){ const px=X(M.x[i]); ctx.beginPath(); ctx.moveTo(px,G.Y(A.eff[k][i])); ctx.lineTo(px,T(k)+rowH); ctx.stroke(); } }
   ctx.restore();
 }
@@ -440,22 +483,22 @@ function draw(){
   if(!M)return; layout(); ctx.clearRect(0,0,G.W,G.H);
   const {X,T,rowH,left,pw}=G;
   if(st.tab==='watch'){
-    const A=st.K===M.N?FIN:analyse(M,st.K); drawSection(A,st.K,st.hoverK||(st.K<M.N&&st.K>0?st.K:null)); drawWheeler(A,st.K);
+    const A=st.K===M.N?FIN:analyse(M,st.K); const hk=st.hoverK||(st.K<M.N&&st.K>0?st.K:null); drawSection(A,st.K,hk); drawWheeler(A,st.K,{hi:hk});
     if(st.K>0&&st.K<M.N) guides(st.K,A); else if(st.hoverK) guides(st.hoverK,A);
     drawTraj(st.K); drawStrip(st.K);
   } else if(st.tab==='build'){
     const b=st.build, k=b.targets[b.idx]; drawSection(FIN,M.N,b.all?st.hoverK:k);
-    const rows=new Set(b.all?Array.from({length:M.N},(_,i)=>i+1):b.done); drawWheeler(FIN,M.N,{rows,vac:b.all});
+    const rows=new Set(b.all?Array.from({length:M.N},(_,i)=>i+1):b.done); drawWheeler(FIN,M.N,{rows,vac:b.all,hi:b.all?st.hoverK:(b.solved?k:null)});
     if(!b.all){ const y=T(k); ctx.fillStyle=css.accent; ctx.globalAlpha=.10; ctx.fillRect(left,y,pw,rowH); ctx.globalAlpha=1;
       txt('step '+k,left+pw-6,y+rowH/2,{a:'right',b:'middle',s:11,w:700,c:css.accent});
       if(!b.solved){ const xa=X(b.a), xb=X(b.b); ctx.save(); ctx.strokeStyle=css.accent; ctx.setLineDash([4,4]); ctx.lineWidth=1.2; for(const px of [xa,xb]){ ctx.beginPath(); ctx.moveTo(px,G.secTop); ctx.lineTo(px,y+rowH); ctx.stroke(); } ctx.restore();
-        ctx.fillStyle=css.accent; ctx.globalAlpha=.75; ctx.fillRect(xa,y-1,xb-xa,rowH+2); ctx.globalAlpha=1;
+        ctx.fillStyle=css.hi; ctx.globalAlpha=.8; ctx.fillRect(xa,y-1,xb-xa,rowH+2); ctx.globalAlpha=1;
         for(const px of [xa,xb]){ ctx.beginPath(); ctx.arc(px,y+rowH/2,9,0,7); ctx.fillStyle=css.panel; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=css.accent; ctx.stroke(); } }
       else guides(k,FIN);
     } else { drawTraj(M.N); if(st.hoverK) guides(st.hoverK,FIN); }
     drawStrip(M.N);
   } else {
-    const vs=visibleSurfs(); drawSection(FIN,M.N,st.hoverK); drawSurfSection(vs); drawWheeler(FIN,M.N); drawTraj(M.N); drawSurfWheeler(vs); drawStrip(M.N,vs);
+    const vs=visibleSurfs(); drawSection(FIN,M.N,st.hoverK); drawSurfSection(vs); drawWheeler(FIN,M.N,{hi:st.hoverK}); drawTraj(M.N); drawSurfWheeler(vs); drawStrip(M.N,vs);
     if(st.quiz&&st.quiz.mark){ const m=st.quiz.mark; ctx.beginPath(); ctx.arc(m.px,m.py,7,0,7); ctx.lineWidth=3; ctx.strokeStyle=m.ok?css.good:css.bad; ctx.stroke(); }
   }
 }
@@ -479,20 +522,20 @@ const NOTES={
  surfaces:['Onset of fall and end of fall come from the <b>base-level curve</b> on the right.',
         'End of regression and end of transgression come from the <b>turns of the shoreline path</b>.',
         'Where two surfaces merge in the section, name it after the younger one.',
-        'Hover a row of the Wheeler diagram to light up its layer in the section.'],
+        'Point at a row of the Wheeler diagram, or at a layer in the section: both light up in orange, and the ends of the layer are named.'],
  experiment:['Set the fall to zero. Which surfaces disappear, and is there still a cycle of regression and transgression?',
         'Double the supply. Does the shoreline still retreat? What happens to the maximum flooding surface?',
         'Halve the supply with the full fall. How does the gap of the subaerial unconformity change, and how far landward does the transgression reach?',
         'The model has no tectonic control. A change in subsidence rate would move base level in the same way as eustasy: the diagram cannot tell them apart.']
 };
 function sayWatch(){
-  const k=st.K, N=M.N; $('#steplab').textContent='Step '+k+' of '+N; $('#time').value=k;
+  const k=st.K, N=M.N; if(st.zoom>1&&k>0&&k<N){ const w=M.L/st.zoom; st.cx=Math.max(w/2,Math.min(M.L-w/2,st.cx+(M.xs[k]-st.cx)*0.6)); $('#pan').value=st.cx; } $('#steplab').textContent='Step '+k+' of '+N; $('#time').value=k;
   let h; if(k===0) h='<span class="tag Z">Start</span>A bare ramp dipping to the right. Press play, or step forward one layer at a time.';
   else { const p=M.phase[k], d=M.xs[k]-M.xs[k-1], r=M.sl[k]-M.sl[k-1];
     const body={NR:'Base level rises '+r.toFixed(1)+' m and supply keeps up. The topset aggrades, the shoreline moves '+Math.abs(d).toFixed(1)+' km basinward, and the bar on the Wheeler diagram reaches landward by onlap.',
       FR:'Base level falls '+Math.abs(r).toFixed(1)+' m. No topset forms: the new layer sits lower and '+d.toFixed(1)+' km further basinward, and the land behind it is exposed. Its bar starts at the shoreline.',
       T:'Base level rises '+r.toFixed(1)+' m, faster than supply can fill. The shoreline retreats '+Math.abs(d).toFixed(1)+' km, waves cut into what lies beneath, and the outer shelf receives almost nothing.'}[p];
-    h='<span class="tag '+p+'">'+NAMES[p]+'</span>'+body; if(k===N) h+=' <b>The run is complete.</b> Hover any row to find its layer.'; }
+    h='<span class="tag '+p+'">'+NAMES[p]+'</span>'+body; if(k===N) h+=' <b>The run is complete.</b> Point at any row or any layer: the two light up together.'; }
   $('#say').innerHTML=h; $('#play').textContent=st.play?'Pause':(k===N?'Play from the start':'Play');
 }
 function setTab(t){
@@ -513,7 +556,7 @@ function initBuild(){
   const want={NR:[3,16,28],FR:[9,12],T:[20,22]}, t=[];
   const single=k=>FIN.runs[k].length>=1;
   for(const k of [3,9,12,16,20,22,28]) if(k<=M.N&&single(k)) t.push(k);
-  st.build={targets:t,idx:0,done:[],a:22,b:46,tries:0,solved:false,all:false,score:0}; showBuild();
+  st.build={targets:t,idx:0,done:[],a:22,b:46,tries:0,solved:false,all:false,score:0}; if(st.zoom>1){ setZoom(st.zoom,focusKm()); fitHandles(); } showBuild();
 }
 function truth(k){ let best=FIN.runs[k][0]; for(const r of FIN.runs[k]) if(r[1]-r[0]>best[1]-best[0]) best=r; return best; }
 function showBuild(){
@@ -541,7 +584,7 @@ function checkBuild(reveal){
     $('#bsay').innerHTML='Landward end: '+hint(okA)+'. Basinward end: '+hint(okB)+'. Follow the highlighted layer to the point where its thickness reaches zero, then drop straight down.'; }
   showBuild(); draw();
 }
-function nextBuild(){ const b=st.build; if(b.idx===b.targets.length-1){ b.all=true; $('#bsay').innerHTML='You placed '+b.score+' of '+b.targets.length+' layers at the first attempt.'; } else { b.idx++; b.solved=false; b.tries=0; const r=truth(b.targets[b.idx]); b.a=Math.max(4,M.x[r[0]]-14+ (b.idx%2)*20); b.b=Math.min(96,b.a+22); $('#bsay').innerHTML=''; } showBuild(); draw(); }
+function nextBuild(){ const b=st.build; if(b.idx===b.targets.length-1){ b.all=true; $('#bsay').innerHTML='You placed '+b.score+' of '+b.targets.length+' layers at the first attempt.'; } else { b.idx++; b.solved=false; b.tries=0; const r=truth(b.targets[b.idx]); b.a=Math.max(4,M.x[r[0]]-14+ (b.idx%2)*20); b.b=Math.min(96,b.a+22); if(st.zoom>1){ setZoom(st.zoom,focusKm()); fitHandles(); } $('#bsay').innerHTML=''; } showBuild(); draw(); }
 
 /* ---------- surfaces ---------- */
 function present(){ return ORDER.filter(t=>SF.some(s=>s.type===t)); }
@@ -577,6 +620,16 @@ $('#prev').onclick=()=>{ st.play=false; clearTimeout(timer); st.K=Math.max(0,st.
 $('#next').onclick=()=>{ st.play=false; clearTimeout(timer); st.K=Math.min(M.N,st.K+1); sayWatch(); draw(); };
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ clearTimeout(timer); setTab(b.dataset.tab); });
 $('#cfac').onclick=()=>{ st.colorBy='facies'; $('#cfac').setAttribute('aria-pressed',true); $('#cage').setAttribute('aria-pressed',false); draw(); };
+function setZoom(z,cx){ st.zoom=z; if(cx!=null)st.cx=cx; const w=M.L/z; st.cx=Math.max(w/2,Math.min(M.L-w/2,st.cx)); document.querySelectorAll('#zoomseg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z)); const p=$('#pan'); p.hidden=z===1; p.min=w/2; p.max=M.L-w/2; p.value=st.cx; draw(); }
+function focusKm(){ if(st.tab==='build'&&st.build&&!st.build.all){ const r=truth(st.build.targets[st.build.idx]); return (M.x[r[0]]+M.x[r[1]])/2; } if(st.tab==='watch'&&st.K>0) return M.xs[st.K]; return 58; }
+function fitHandles(){ const b=st.build; if(!b||b.all||b.solved)return; const [xa,xb]=viewWin(), w=xb-xa; if(b.a<xa+0.04*w||b.a>xb-0.04*w||b.b<xa+0.04*w||b.b>xb-0.04*w){ b.a=xa+0.22*w; b.b=xa+0.55*w; } }
+document.querySelectorAll('#zoomseg button').forEach(b=>b.onclick=()=>{ const z=+b.dataset.z; setZoom(z,z>1?focusKm():50); fitHandles(); draw(); });
+$('#pan').oninput=e=>{ st.cx=+e.target.value; fitHandles(); draw(); };
+$('#terms').onclick=()=>{ st.terms=!st.terms; $('#terms').setAttribute('aria-pressed',st.terms); draw(); };
+$('#pres').onclick=()=>{ st.present=!st.present; document.body.classList.toggle('present',st.present); $('#pres').setAttribute('aria-pressed',st.present); $('#pres').textContent=st.present?'Leave presentation view':'Presentation view';
+  try{ if(st.present&&document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); else if(!st.present&&document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  setTimeout(draw,60); setTimeout(draw,400); };
+window.addEventListener('resize',()=>draw());
 $('#cage').onclick=()=>{ st.colorBy='age'; $('#cage').setAttribute('aria-pressed',true); $('#cfac').setAttribute('aria-pressed',false); draw(); };
 $('#bcheck').onclick=()=>checkBuild(false); $('#bshow').onclick=()=>checkBuild(true); $('#bnext').onclick=nextBuild; $('#breset').onclick=()=>{ initBuild(); $('#bsay').innerHTML=''; draw(); };
 $('#qstart').onclick=quizStart; $('#qskip').onclick=()=>{ st.quiz.mark=null; quizReveal(''); }; $('#qnext').onclick=quizNext;
@@ -591,6 +644,7 @@ cv.addEventListener('pointermove',e=>{ const [px,py]=pos(e);
   if(drag){ st.build[drag]=Math.max(0,Math.min(M.L,G.invX(px))); draw(); return; }
   if(st.tab==='build'&&!st.build.all){ const b=st.build; cv.style.cursor=(!b.solved&&Math.min(Math.abs(px-G.X(b.a)),Math.abs(px-G.X(b.b)))<40&&py>G.secTop)?'ew-resize':'default'; return; }
   let hk=null; if(px>=G.left&&px<=G.left+G.pw&&py>=G.whTop&&py<=G.whTop+G.whH){ hk=Math.ceil(G.invT(py)); if(hk<1||hk>M.N)hk=null; }
+  else if(px>=G.left&&px<=G.left+G.pw&&py>=G.secTop&&py<=G.secTop+G.secH){ const i=Math.max(0,Math.min(M.nx-1,Math.round(G.invX(px)/M.dx))), z=G.invY(py); for(let k=1;k<=M.N;k++){ if(z>FIN.eff[k-1][i]&&z<=FIN.eff[k][i]+0.15&&FIN.eff[k][i]-FIN.eff[k-1][i]>0.05){ hk=k; break; } } }
   if(st.tab==='watch'&&st.K<M.N) hk=null; if(st.tab==='surfaces'&&st.quiz) hk=null;
   cv.style.cursor=(st.tab==='surfaces'&&st.quiz&&!st.quiz.answered)?'crosshair':'default';
   if(hk!==st.hoverK){ st.hoverK=hk; draw(); } });
