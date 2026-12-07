@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" data-open-from="2026-12-07T14:30:00+01:00">
+<head>
+    <script src="assets/access.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Systems Tracts (Part 1) | Sequence Stratigraphy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/platform.css">
+    <style>
+        /* Module 7 page-specific styles */
+        .logout-btn { background: var(--fau-blue); color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .logout-btn:hover { background: var(--fau-blue-dark); }
+        .nav-links .logout-btn { margin-left: 8px; flex: 0 0 auto; }
+        .nav-links a { white-space: nowrap; }
+        .figure-container a.zoom { display: block; cursor: zoom-in; }
+        .fig-hint { display: block; text-align: right; font-size: 0.78rem; color: var(--gray-500); margin-top: 6px; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--fau-blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .figure-container img.wide { max-width: 100%; height: auto; }
+        details.answer { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+        details.answer summary { cursor: pointer; font-weight: 600; color: var(--fau-blue); }
+        details.answer[open] summary { margin-bottom: 10px; }
+        .lede { font-size: 1.05rem; color: var(--gray-700); }
+        .formula { font-family: "Merriweather", Georgia, serif; background: var(--gray-100); border-radius: 8px; padding: 10px 14px; margin: 12px 0; text-align: center; overflow-x: auto; }
+        /* calculator */
+        .calc { border: 1px solid var(--gray-200); border-radius: 12px; padding: 18px; background: #fff; margin: 20px 0; }
+        .calc h4 { color: var(--fau-blue); margin-bottom: 10px; }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .calc label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); margin-bottom: 4px; }
+        .calc input[type=number] { width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 1rem; font-family: inherit; }
+        .calc .hint { font-size: 0.78rem; color: var(--gray-500); }
+        .calc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+        .calc-btns button { border: 1px solid var(--fau-blue); background: #fff; color: var(--fau-blue); border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+        .calc-btns button:hover { background: var(--fau-blue); color: #fff; }
+        .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+        .calc-out div { background: var(--gray-50); border-radius: 8px; padding: 10px 12px; }
+        .calc-out .k { font-size: 0.78rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.03em; }
+        .calc-out .v { font-size: 1.05rem; font-weight: 700; color: var(--gray-900); }
+        .calc-verdict { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--fau-blue); background: #EEF4FB; }
+        .calc-verdict.fr { border-left-color: #B03A2E; background: #FBEDEB; }
+        .calc-verdict.nr { border-left-color: #1E7B5A; background: #EAF6F0; }
+        .scen-table td, .scen-table th { text-align: center; }
+        .sf { display: inline-block; min-width: 3.1em; text-align: center; color: #fff; font-weight: 700; font-size: 0.8rem; border-radius: 6px; padding: 2px 7px; }
+        .sf.su, .sf.cc { background: #C00000; } .sf.bsfr { background: #7B2D8E; } .sf.rsme { background: #8A4B14; } .sf.mrs { background: #E07B00; } .sf.trs { background: #0077B6; } .sf.mfs { background: #157A3A; }
+        .calc select { width: 100%; padding: 8px 10px; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 0.95rem; font-family: inherit; background: #fff; }
+        @media (max-width: 640px) {
+            .header-top { font-size: 0.7rem; }
+            .header-main { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 12px; }
+            .site-subtitle { display: none; }
+            .nav-links { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a { white-space: nowrap; padding: 6px 10px; flex: 0 0 auto; }
+            .data-table { display: block; overflow-x: auto; }
+        }
+    </style>
+    <style>
+        .lab-cta { background: var(--fau-blue); color: #fff; border-radius: 12px; padding: 22px 24px; margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+        .lab-cta p { margin: 0; color: #fff; flex: 1 1 320px; }
+        .lab-cta a { background: #fff; color: var(--fau-blue); font-weight: 700; text-decoration: none; border-radius: 8px; padding: 12px 20px; white-space: nowrap; }
+        ol.steps { margin: 12px 0 12px 22px; color: var(--gray-700); } ol.steps li { margin: 6px 0; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-top">
+            <div class="header-top-inner">
+                <div class="breadcrumb">
+                    <a href="https://www.gzn.nat.fau.de">GeoZentrum Nordbayern</a> › <a href="index.html">Sequence Stratigraphy</a> › Module 7
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <a href="index.html" class="site-brand">
+                <div class="brand-mark">SS</div>
+                <div class="brand-divider"></div>
+                <div>
+                    <div class="site-title">Sequence Stratigraphy</div>
+                    <div class="site-subtitle">MSc Course · Seismo- und Sequenzstratigraphie (AS-F1 / GT-F1)</div>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="module0_course_skeleton.html">Course</a>
+                <a href="module4_litho_vs_sequence.html">Correlation</a>
+                <a href="module5_surfaces.html">Surfaces</a>
+                <a href="module6_wheeler.html">Wheeler</a>
+                <a href="module7_systems_tracts.html" class="active">Tracts</a>
+                <button class="logout-btn" type="button" onclick="SeqAccess.logout()">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+                <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Module 7 · Lecture 7, part 1 · ~90 minutes</div>
+            <h1>Systems Tracts</h1>
+            <p class="hero-description">Naming the packages between the surfaces: how the shoreline trajectory defines the four tracts, what each one deposits, and how to read it in time and in a vertical section</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="objectives">
+            <h2>Learning Objectives</h2>
+            <ul>
+                <li>Define a systems tract as a stratal unit with one stacking pattern, bounded by sequence stratigraphic surfaces, and explain why the definition is independent of scale</li>
+                <li>Derive the name of a tract from the shoreline trajectory and from what came before it</li>
+                <li>Give the bounding surfaces of the falling-stage, lowstand, transgressive and highstand systems tracts in the common case</li>
+                <li>Describe what each tract deposits in the rivers, at the coast and in deep water, and what it leaves out</li>
+                <li>Find each tract on a Wheeler diagram, and predict the trend of a vertical section through it</li>
+                <li>Separate a lowstand from a highstand normal regression, and a forced from a normal regression, from observations</li>
+                <li>Explain why a transgressive tract can contain a delta, and why the subaerial unconformity is not a safe guide to the falling stage</li>
+            </ul>
+        </div>
+
+        <div class="lab-cta">
+            <p><strong>Part 1 of 2.</strong> This module covers the lecture of 7 December: the definition and the four tracts. Part 2 (14 December) adds the names used by other models, settings far from the shoreline, deep water, and the Po Plain.</p>
+            <a href="wheeler_lab.html">Open the Wheeler Lab →</a>
+        </div>
+
+        <!-- PART I -->
+        <section class="section">
+            <h2>Part I: What a Systems Tract Is</h2>
+            <h3>1. One stacking pattern, one package</h3>
+            <p class="lede">In settings controlled by the shoreline, a systems tract is a package of strata that lies between two sequence stratigraphic surfaces and was built by one type of shoreline behaviour. No new surface is needed to define it. (Settings far from the shoreline follow in Part 2.)</p>
+            <p>Figure 1 is an outcrop of lake deposits. It contains all four types of systems tract. The red triangles mark beds that coarsen upward (progradation), the blue triangle marks beds that fine upward (retrogradation); they apply to the lowstand, transgressive and highstand tracts, while the falling-stage tract in this example consists of evaporites (gypsum). Each tract here is made of beds and bedsets.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2019a_fig67.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2019a_fig67.png" style="max-width:560px" alt="Outcrop of bedded lake deposits with four intervals labelled FSST, LST, TST and HST from base to top, and the surfaces CC, MRS and MFS between them." loading="lazy" width="916" height="602"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 1.</strong> Systems tracts at sub-seismic scale in a shallow-water lacustrine setting (Lower Cretaceous, Araripe Basin, Brazil). CC: correlative conformity; MRS: maximum regressive surface; MFS: maximum flooding surface. <em>Source: Catuneanu (2019), Fig. 67.</em></figcaption>
+            </figure>
+            <p>The term goes back to Brown and Fisher (1977), for whom a systems tract was a linkage of contemporaneous depositional systems, forming the subdivision of a sequence: a river, a delta and a shelf that exist at the same time and pass into each other. Catuneanu (2019, section 5.2) gives a more general definition, which is the one used in this course: a systems tract is a stratal unit defined by a specific stratigraphic stacking pattern, forming the subdivision of a sequence. Systems tracts are interpreted from stacking patterns, stratigraphic relations and the types of bounding surfaces.</p>
+            <div class="key-concept">
+                <h4>Scale</h4>
+                <p>The definition is independent of physical and temporal scale. A tract can be a few beds, as in Figure 1, or a large part of a continental margin. The name says what the shoreline did, not how big the package is.</p>
+            </div>
+
+            <h3>2. The trajectory gives the name</h3>
+            <p>Module 5 and Lecture 5 gave three shoreline trajectories: forced regression (forestepping and downstepping), normal regression (forestepping and upstepping) and transgression (backstepping and upstepping). Figure 2 turns them into four tracts. Forced regression gives one tract, the falling-stage systems tract (FSST). Transgression gives one tract, the transgressive systems tract (TST). Normal regression gives two: the lowstand systems tract (LST) when it follows a forced regression, and the highstand systems tract (HST) when it follows a transgression.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2019a_fig69.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2019a_fig69.png" style="max-width:620px" alt="Table with three columns: systems tracts, geometrical trends of the shoreline, and depositional trends at the shoreline, for HST, TST, LST and FSST." loading="lazy" width="1243" height="943"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 2.</strong> Definition of systems tracts in downstream-controlled settings. The geometrical trends of the shoreline (middle column) are the defining criteria; the depositional trends (right column) may or may not follow them. * common; ** uncommon. FR: forced regression; NR: normal regression; T: transgression; SU: subaerial unconformity. <em>Source: Catuneanu (2019), Fig. 69.</em></figcaption>
+            </figure>
+            <div class="key-concept">
+                <h4>Three steps</h4>
+                <p>Read the trajectory. Ask what came before. Then name the tract.</p>
+            </div>
+            <p>The right-hand column of Figure 2 describes what the coast was doing. In the common case (one star) the rivers degrade during forced regression and the subaerial unconformity forms then. The uncommon case (two stars) is treated in section 13.</p>
+
+            <h3>3. The four tracts in the section</h3>
+            <p>Figure 3, panel A, shows the four tracts in a dip section of a shelf. The highstand (green) has a nonmarine topset and a marine part. The falling stage (pink) has no topset: it consists of sharp-based shoreface and shelf deposits. The lowstand (yellow) has a topset again. The transgressive tract (light blue) covers the others and steps landward. Each boundary between two tracts is a surface from Module 5.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_catuneanu2019a_fig38.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_catuneanu2019a_fig38.png" style="max-width:680px" alt="Two dip sections of a shelf setting with the four systems tracts in colour and the sequence stratigraphic surfaces as coloured lines; legend below." loading="lazy" width="1667" height="1332"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 3.</strong> Architecture of systems tracts and sequence stratigraphic surfaces in a shelf setting. A: the subaerial unconformity forms during forced regression (the common case). B: it forms during transgression (section 13). TSE: transgressive surface of erosion, in this diagram a wave-ravinement surface. <em>Source: Catuneanu (2019), Fig. 38.</em></figcaption>
+            </figure>
+            <table class="data-table">
+                <thead><tr><th>Tract</th><th>Trajectory</th><th>Follows</th><th>Base</th><th>Top</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>FSST</strong></td><td>Forced regression</td><td>Usually a highstand</td><td>BSFR</td><td>SU and CC</td></tr>
+                    <tr><td><strong>LST</strong></td><td>Normal regression</td><td>A forced regression</td><td>SU and/or CC</td><td>MRS (if a transgression follows)</td></tr>
+                    <tr><td><strong>TST</strong></td><td>Transgression</td><td>Usually a lowstand; a highstand if there was no fall</td><td>MRS, reworked in part by the transgressive surface of erosion</td><td>MFS</td></tr>
+                    <tr><td><strong>HST</strong></td><td>Normal regression</td><td>A transgression</td><td>MFS</td><td>SU and/or BSFR if a fall follows; MRS if a transgression follows</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.9rem;color:var(--gray-500);">Boundaries for the common case in which the subaerial unconformity forms during forced regression (Catuneanu, 2019, section 5.2.1). BSFR: basal surface of forced regression; SU: subaerial unconformity; CC: correlative conformity; MRS: maximum regressive surface; MFS: maximum flooding surface.</p>
+
+            <h3>4. The same four tracts in time</h3>
+            <p>Figure 4 is the time-domain diagram of Module 6, whose labels were left open there. The falling-stage bars (red) have no landward part: each starts further basinward than the one below (offlap), and landward of them lies the hiatus of the subaerial unconformity. Lowstand and highstand bars are both black, because both are normal regressions; they differ in position, the lowstand above the falling stage and the highstand above the transgressive tract. The transgressive bars (blue) reach progressively further landward (fluvial onlap). Offshore, condensed sections record long intervals of time with very little rock.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m6/pub_catuneanu2019a_fig70.png" target="_blank" rel="noopener"><img class="wide" src="img/m6/pub_catuneanu2019a_fig70.png" alt="Time-domain diagram of two sequences: horizontal bars labelled HST, FSST, LST and TST, with fluvial onlap, offlap, downlap, the hiatus of the subaerial unconformity and condensed sections." loading="lazy" width="1700" height="392"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 4.</strong> Stratal stacking patterns in downstream-controlled settings, in a time domain (dip-oriented section, shelf setting). The degree of preservation of the sedimentary record increases in a downdip direction. <em>Source: Catuneanu (2019), Fig. 70.</em></figcaption>
+            </figure>
+        </section>
+
+        <!-- PART II -->
+        <section class="section">
+            <h2>Part II: The Four Tracts</h2>
+            <p>The tracts are taken in the order in which they form after the onset of a fall. For each: how it is defined, which surfaces bound it, what happened on land, at the coast and offshore, where it lies on the Wheeler diagram of Module 6, and what a vertical section through it shows.</p>
+
+            <h3>5. Falling-stage systems tract (FSST)</h3>
+            <p><strong>Defined by</strong> a forced regressive stacking pattern: relative sea level falls at the shoreline, and the shoreline moves forward and down. <strong>Bounded</strong>, in the common case, by the basal surface of forced regression at the base (the sea floor at the onset of forced regression) and by the subaerial unconformity and its correlative conformity at the top. In this case, apart from floodplain terraces and lateral accretion macroforms that may be preserved in the fluvial environment, the tract consists solely of marine deposits (Catuneanu, 2019).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2019a_fig37.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2019a_fig37.png" style="max-width:720px" alt="Line drawing of a regional section across a shelf: a highstand prism landward and a detached wedge of downstepping clinoforms basinward, with an enlargement of the wedge." loading="lazy" width="1450" height="645"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 5.</strong> Architecture of forced regressive shallow-water systems, based on a regional seismic line (Rhone shelf, offshore France). 1: Pleistocene highstand; 2: Pleistocene lowstand; 3: present-day sea level. The unconformity-bounded sequences consist primarily of downstepping clinoforms. <em>Source: Catuneanu (2019), Fig. 37, modified after Posamentier et al. (1992).</em></figcaption>
+            </figure>
+            <p><strong>What happened where</strong> (Figures 6 and 7). On land the rivers incise or bypass, and paleosols form between the valleys: the subaerial unconformity grows for as long as the fall lasts. At the shoreline, detached shoreface lobes offlap and step down, and wave scour at the lower shoreface cuts the regressive surface of marine erosion, so the shoreface sand has a sharp base. In deep water, early in the fall the outer shelf and shelf edge become unstable and the dominant gravity flows are debris flows and mudflows; late in the fall the dominant gravity flows are high-density turbidity currents, which deliver a large volume of sand.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-26.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-26.png" style="max-width:760px" alt="Block diagram of a shelf and slope during early forced regression: fluvial incision or bypass on land, detached offlapping shoreface lobes, shelf-edge instability, slump and mudflow deposits on the basin floor." loading="lazy" width="1500" height="899"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 6.</strong> Depositional processes and products of the early falling-stage systems tract. <em>Source: Catuneanu (2006), Fig. 5.26.</em></figcaption>
+            </figure>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-27.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-27.png" style="max-width:760px" alt="Block diagram during late forced regression: incised valleys, offlapping shelf-edge delta, leveed channels on the slope and a large body of sandy turbidites on the basin floor." loading="lazy" width="1500" height="894"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 7.</strong> Depositional processes and products of the late falling-stage systems tract. <em>Source: Catuneanu (2006), Fig. 5.27.</em></figcaption>
+            </figure>
+            <p><strong>In time.</strong> In the model of Module 6 the falling stage is the interval from step 6 to step 13, between the basal surface of forced regression and the correlative conformity (Figure 8). Landward of the shoreline there are no bars. The gap widens basinward at every step; the hatched cells at its base are earlier coastal plain, eroded during the fall.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/m7_lab_fsst.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/m7_lab_fsst.png" alt="Wheeler diagram of the model with rows 6 to 13 highlighted: shoreface and offshore bars stepping basinward, and a gap landward of them." loading="lazy" width="1447" height="508"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 8.</strong> The falling-stage systems tract on the Wheeler diagram of Module 6 (steps 6 to 13). <em>Source: Wheeler Lab, the schematic geometric model of Module 6 (shoreline system on a ramp, 30 equal time steps, constant sediment supply), with the interval of the tract highlighted. WRS: wave-ravinement surface.</em></figcaption>
+            </figure>
+            <p><strong>In a vertical section.</strong></p>
+            <table class="data-table">
+                <thead><tr><th>Where you log</th><th>Vertical trend</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Rivers</strong></td><td>No record, apart from terrace deposits</td><td>Fluvial degradation; the sequence boundary (subaerial unconformity) forms</td></tr>
+                    <tr><td><strong>Shallow water</strong></td><td>Coarsening upward, with a sharp base</td><td>Delta front and shoreface build out over finer prodelta and shelf sediment; the base is the regressive surface of marine erosion</td></tr>
+                    <tr><td><strong>Deep water</strong></td><td>Coarsening upward</td><td>Transition from mudflow deposits to high-density turbidites</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.9rem;color:var(--gray-500);">Vertical trends after Catuneanu (2006), Fig. 5.11 and its notes (Figure 15); sharp and gradational bases of the shoreface after Catuneanu (2019), Fig. 39.</p>
+            <div class="key-concept">
+                <h4>In one sentence</h4>
+                <p>On land the falling stage is a surface; its rock is at the shoreline and beyond.</p>
+            </div>
+
+            <h3>6. Lowstand systems tract (LST)</h3>
+            <p><strong>Defined by</strong> a normal regressive stacking pattern that follows a forced regression of the same hierarchical rank. Relative sea level rises again, but sedimentation still outpaces accommodation at the shoreline. <strong>Bounded</strong> at the base by the subaerial unconformity and/or the correlative conformity; where a transgression follows, the top is the maximum regressive surface, reworked in part by the transgressive surface of erosion. Lowstand systems tracts typically include a continental topset and a marine foreset and bottomset, and tend to show a concave-up shoreline trajectory. In the common case the lowstand topset includes the highest-energy fluvial systems of the depositional sequence (Catuneanu, 2019).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-44.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-44.png" style="max-width:760px" alt="Block diagram during lowstand normal regression: a backfilled incised valley, an unincised braidplain, a prograding shoreface or delta front, and leveed channels with frontal splays in deep water." loading="lazy" width="1500" height="867"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 9.</strong> Depositional processes and products of the lowstand systems tract. <em>Source: Catuneanu (2006), Fig. 5.44.</em></figcaption>
+            </figure>
+            <p><strong>What happened where.</strong> The topset is back: rivers aggrade and onlap the unconformity, and incised valleys are backfilled. The delta plain aggrades and the delta front progrades. In deep water the dominant gravity flows are low-density turbidity currents, with leveed channels and frontal splays.</p>
+            <p><strong>In time.</strong> Steps 13 to 17 of the model, between the correlative conformity and the maximum regressive surface (Figure 10). The bars regain a coastal-plain part, and its landward end steps landward at each step: fluvial onlap begins at the seaward edge of the gap. The shoreline still moves basinward.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/m7_lab_lst.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/m7_lab_lst.png" alt="Wheeler diagram of the model with rows 13 to 17 highlighted: bars with a short coastal-plain part, shoreface and offshore mud, the shoreline still moving basinward." loading="lazy" width="1447" height="508"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 10.</strong> The lowstand systems tract on the Wheeler diagram of Module 6 (steps 13 to 17). <em>Source: Wheeler Lab, the schematic geometric model of Module 6 (shoreline system on a ramp, 30 equal time steps, constant sediment supply), with the interval of the tract highlighted. WRS: wave-ravinement surface.</em></figcaption>
+            </figure>
+            <p><strong>In a vertical section.</strong></p>
+            <table class="data-table">
+                <thead><tr><th>Where you log</th><th>Vertical trend</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Rivers</strong></td><td>Fining upward</td><td>Slope gradients and fluvial competence decrease</td></tr>
+                    <tr><td><strong>Shallow water</strong></td><td>Coarsening upward, with a gradational base</td><td>Delta front and shoreface build out over finer prodelta and shelf sediment</td></tr>
+                    <tr><td><strong>Deep water</strong></td><td>Fining upward</td><td>Transition from high-density to low-density turbidites</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.9rem;color:var(--gray-500);">Vertical trends after Catuneanu (2006), Fig. 5.11 and its notes (Figure 15); sharp and gradational bases of the shoreface after Catuneanu (2019), Fig. 39.</p>
+            <h3>7. Transgressive systems tract (TST)</h3>
+            <p><strong>Defined by</strong> a retrogradational stacking pattern: accommodation is created faster than sediment fills it at the shoreline, and the shoreline moves landward and up. <strong>Bounded</strong> at the base by the maximum regressive surface, reworked in part by the transgressive surface of erosion, and at the top by the maximum flooding surface. Most commonly the transgressive tract records the highest rates of fluvial aggradation, which leads to the lowest rates of riverborne sediment supply to the marine environment; the sea floor is starved and marine condensed sections form (Catuneanu, 2019).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-56.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-56.png" style="max-width:760px" alt="Block diagram during early transgression: floodplain and estuary on land, backstepping beach and barrier island systems, wave ravinement, healing-phase deposits offshore, and leveed channels in deep water." loading="lazy" width="1500" height="846"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 11.</strong> Depositional processes and products of the early transgressive systems tract. <em>Source: Catuneanu (2006), Fig. 5.56.</em></figcaption>
+            </figure>
+            <p><strong>At the coast</strong> (Figure 12). The balance between sedimentation and base-level rise is decided river mouth by river mouth. Where a large river keeps up with the rise, a delta continues to prograde; where the rise outpaces sedimentation, the river mouth is drowned and becomes an estuary. Between the river mouths the open coast retreats as backstepping beaches. Estuaries are regarded as diagnostic of transgression, but a larger-scale transgressive systems tract may include the whole range of river-mouth environments, from estuaries to deltas (Catuneanu, 2006, Fig. 5.51).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-52.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-52.png" style="max-width:460px" alt="Map view of a coast during base-level rise: four river mouths from a prograding delta to an estuary, with backstepping beaches between them, and two vertical profiles of a forestepping and a backstepping delta." loading="lazy" width="1500" height="2099"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 12.</strong> Types of coastlines that may develop during base-level rise (not to scale). The progradational or retrogradational character of the shoreline, at river mouths and on open coasts, depends on the balance between sedimentation and base-level rise. <em>Source: Catuneanu (2006), Fig. 5.52.</em></figcaption>
+            </figure>
+            <p><strong>On the shelf</strong> (Figure 13). Transgressive deposits include backstepping beaches and estuary-mouth complexes, transgressive lag deposits that overlie the wave-ravinement surface cut in the upper shoreface, sand sheets and sand ridges formed on the inner shelf by storm surges and tidal currents, and more distal healing-phase wedges that fill the low areas of the sea floor.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-55.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-55.png" style="max-width:760px" alt="Dip section of a shelf during transgression: backstepping beaches, a shelf ridge, a transgressive lag on the wave-ravinement surface, and healing-phase deposits that onlap older clinoforms." loading="lazy" width="1500" height="597"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 13.</strong> Coastal to shallow-marine deposits of the transgressive systems tract (not to scale). The red line is a mark from a lecture slide and is not part of the published figure. <em>Source: Catuneanu (2006), Fig. 5.55, modified from Posamentier &amp; Allen (1993, 1999).</em></figcaption>
+            </figure>
+            <p><strong>In time.</strong> Steps 17 to 24 of the model, from the maximum regressive surface to the maximum flooding surface (Figure 14). The shoreline path turns landward. Fluvial onlap closes the gap. The hatched cells at the shoreline are record removed by wave ravinement. The outer shelf receives almost nothing.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/m7_lab_tst.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/m7_lab_tst.png" alt="Wheeler diagram of the model with rows 17 to 24 highlighted: coastal plain bars onlapping landward, the shoreline path running landward, hatched cells at the shoreline and thin offshore bars." loading="lazy" width="1447" height="508"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 14.</strong> The transgressive systems tract on the Wheeler diagram of Module 6 (steps 17 to 24). <em>Source: Wheeler Lab, the schematic geometric model of Module 6 (shoreline system on a ramp, 30 equal time steps, constant sediment supply), with the interval of the tract highlighted. WRS: wave-ravinement surface.</em></figcaption>
+            </figure>
+            <p><strong>In a vertical section.</strong></p>
+            <table class="data-table">
+                <thead><tr><th>Where you log</th><th>Vertical trend</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Rivers</strong></td><td>Fining upward</td><td>Slope gradients and fluvial competence decrease</td></tr>
+                    <tr><td><strong>Shallow water</strong></td><td>Fining upward</td><td>Retrogradation of facies</td></tr>
+                    <tr><td><strong>Deep water</strong></td><td>Fining upward</td><td>Transition from high-density turbidites to mudflow deposits</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.9rem;color:var(--gray-500);">Vertical trends after Catuneanu (2006), Fig. 5.11 and its notes (Figure 15); sharp and gradational bases of the shoreface after Catuneanu (2019), Fig. 39.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-11.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-11.png" style="max-width:700px" alt="Table of grading trends: rows fluvial, shallow water, deep water; columns HST, FSST, LST, TST, each with maximum grain size and sand-mud ratio." loading="lazy" width="1500" height="562"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 15.</strong> Grading trends along vertical profiles through the fluvial, shallow-water and deep-water portions of the systems tracts. The trends of maximum grain size and sand/mud ratio correlate in general, with the exception of the highstand fluvial systems (shaded). <em>Source: Catuneanu (2006), Fig. 5.11.</em></figcaption>
+            </figure>
+            <h3>8. Highstand systems tract (HST)</h3>
+            <p><strong>Defined by</strong> a normal regressive stacking pattern that follows a transgression of the same hierarchical rank: the rise slows, and sedimentation again outpaces accommodation at the shoreline. <strong>Bounded</strong> at the base by the maximum flooding surface. Where a forced regression follows, the top is the subaerial unconformity and/or the basal surface of forced regression; where a transgression follows, the top is the maximum regressive surface, reworked in part by the transgressive surface of erosion. Highstand systems tracts typically include a continental topset and a marine foreset and bottomset, and tend to show a convex-up shoreline trajectory. In the common case the highstand topset includes the lowest-energy fluvial systems of the depositional sequence (Catuneanu, 2019).</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-7.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-7.png" style="max-width:760px" alt="Block diagram during highstand normal regression: floodplain, prograding delta front and shoreface clinoforms, a stable outer shelf and shelf edge, and pelagic sedimentation in deep water." loading="lazy" width="1500" height="874"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 16.</strong> Depositional processes and products of the highstand (late rise normal regression) systems tract. The deposits of this stage overlie and downlap the maximum flooding surface. <em>Source: Catuneanu (2006), Fig. 5.7.</em></figcaption>
+            </figure>
+            <p><strong>What happened where.</strong> Rivers and delta plain aggrade, delta fronts and open shorelines prograde. The outer shelf and shelf edge are stable, and gravity flows into deep water are insignificant.</p>
+            <p><strong>In time.</strong> Steps 24 to 30 of the model, above the maximum flooding surface (Figure 17). The shoreline path turns basinward again, and the bars reach from the landward edge of the section to beyond the shoreline: coastal plain, shoreface and inner shelf all record.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/m7_lab_hst.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/m7_lab_hst.png" alt="Wheeler diagram of the model with rows 24 to 30 highlighted: long bars from the landward edge to the offshore, the shoreline path running basinward." loading="lazy" width="1447" height="508"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 17.</strong> The highstand systems tract on the Wheeler diagram of Module 6 (steps 24 to 30). <em>Source: Wheeler Lab, the schematic geometric model of Module 6 (shoreline system on a ramp, 30 equal time steps, constant sediment supply), with the interval of the tract highlighted. WRS: wave-ravinement surface.</em></figcaption>
+            </figure>
+            <p><strong>In a vertical section.</strong></p>
+            <table class="data-table">
+                <thead><tr><th>Where you log</th><th>Vertical trend</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Rivers</strong></td><td>Maximum grain size decreases upward, but the sand/mud ratio increases upward</td><td>Younger channel fills are finer as slope gradients and competence decrease; the degree of channel amalgamation increases with time</td></tr>
+                    <tr><td><strong>Shallow water</strong></td><td>Coarsening upward</td><td>Delta front and shoreface build out over finer prodelta and shelf sediment</td></tr>
+                    <tr><td><strong>Deep water</strong></td><td>No trend</td><td>Dominant pelagic sedimentation</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.9rem;color:var(--gray-500);">Vertical trends after Catuneanu (2006), Fig. 5.11 and its notes (Figure 15); sharp and gradational bases of the shoreface after Catuneanu (2019), Fig. 39.</p>
+        </section>
+
+        <!-- PART III -->
+        <section class="section">
+            <h2>Part III: Reading the Tracts Together</h2>
+            <h3>9. All four tracts in time, with their facies</h3>
+            <p>Figure 18 is a Wheeler diagram in which the colours are facies. The subaerial unconformity (red) extends basinward during the forced regression of the shoreline, and is onlapped by fluvial deposits during base-level rise. The belts of beach and shoreface facies shift basinward during the falling stage, the lowstand and the highstand, and landward during transgression. Beyond the shelf, submarine fans are drawn from the falling stage into the transgression, and pelagic sediment during highstand. The tracts are the intervals between the time lines.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig5-5.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig5-5.png" style="max-width:760px" alt="Wheeler diagram from shelf to basin floor with fluvial, beach, shoreface, shelf and submarine fan facies in colour, the hiatus of the subaerial unconformity in red, and the four systems tracts labelled between the surfaces." loading="lazy" width="1500" height="812"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 18.</strong> Wheeler diagram illustrating depositional patterns during a full regressive-transgressive cycle. The correlative conformity (sensu Hunt and Tucker, 1992) meets the basinward termination of the subaerial unconformity; the diagram shows fluvial onlap onto the subaerial unconformity during base-level rise. f.u., c.u.: fining and coarsening upward. The red frame at the upper left is a mark from a lecture slide and is not part of the published figure. <em>Source: Catuneanu (2006), Fig. 5.5.</em></figcaption>
+            </figure>
+            <h3>10. Rivers through one cycle</h3>
+            <p>In river deposits there is no shoreline and there are no clinoforms; the observation is the way the channels are stacked (Figure 19, read from the base). During forced regression the valley is incised, with terrace deposits and paleosols in the interfluve areas. During lowstand normal regression the channel fills are amalgamated. During transgression the fluvial deposits are tidally influenced. During highstand normal regression the channel fills range from isolated to amalgamated.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig6-10.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig6-10.png" style="max-width:520px" alt="Four sketches of a valley fill, from base to top: forced regression with valley incision and terraces, lowstand with amalgamated channel fills, transgression with tidally influenced deposits, and highstand with isolated to amalgamated channel fills." loading="lazy" width="1500" height="1569"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 19.</strong> Stratigraphic architecture of a fluvial depositional sequence. The upper sequence boundary usually truncates the highstand deposits. <em>Source: Catuneanu (2006), Fig. 6.10, modified from Shanley &amp; McCabe (1993).</em></figcaption>
+            </figure>
+            <p>Figure 20 shows the tracts of base-level rise in time; the falling stage is the time gap at the top. Within the lowstand, transgressive and highstand tracts the boundary between coeval braided and meandering river systems shifts landward with time, so each of them includes a fining-upward fluvial succession.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2006_fig6-11.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2006_fig6-11.png" style="max-width:520px" alt="Time diagram of fluvial facies: braided systems landward and meandering systems seaward, with the boundary between them shifting landward within LST, TST and HST; estuary and delta front at the shoreline; a time gap at the top." loading="lazy" width="1324" height="1164"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 20.</strong> Fluvial response to downstream controls during base-level rise. Each systems tract includes a fining-upward fluvial succession (see the landward shift with time of the boundary between coeval braided and meandering fluvial systems). c.c.: correlative conformity. <em>Source: Catuneanu (2006), Fig. 6.11.</em></figcaption>
+            </figure>
+            <h3>11. Two normal regressions, two tracts</h3>
+            <p>Lowstand and highstand have the same type of trajectory, and in both progradation is driven by sediment supply during relative sea-level rise. Two things separate them (Figure 21). The first is position: a lowstand follows a forced regression and rests on the subaerial unconformity and the correlative conformity; a highstand follows a transgression and rests on the maximum flooding surface. The second is the shape of the trajectory: during lowstand the rise accelerates, the rates of progradation decrease and the rates of aggradation increase with time, and the trajectory is concave up; during highstand the rise decelerates, the rates of progradation increase and the rates of aggradation decrease, and the trajectory is convex up.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2019a_fig41.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2019a_fig41.png" style="max-width:620px" alt="Two sketches of prograding clinoforms with topsets: above, a lowstand normal regression with a concave-up shoreline trajectory; below, a highstand normal regression with a convex-up trajectory." loading="lazy" width="1236" height="623"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 21.</strong> Architecture of lowstand vs. highstand normal regressions. RSL: relative sea level. <em>Source: Catuneanu (2019), Fig. 41, modified from Catuneanu (2006), Fig. 7.20.</em></figcaption>
+            </figure>
+            <h3>12. Forced or normal regression?</h3>
+            <p>Offlap and fluvial topsets are not always a safe guide: erosion can remove them, and some forced regressions have a fluvial topset. Catuneanu (2019, Figs 39 and 40) gives criteria that rest on the shoreface itself (Figure 22).</p>
+            <table class="data-table">
+                <thead><tr><th>Criterion</th><th>Forced regression</th><th>Normal regression</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Stepping of the upper shoreface facies</strong></td><td>Downstepping in a downdip direction</td><td>Upstepping</td></tr>
+                    <tr><td><strong>Base of the shoreface</strong></td><td>Sharp, on the regressive surface of marine erosion</td><td>Gradational</td></tr>
+                    <tr><td><strong>Thickness of the shoreface</strong></td><td>Compressed: limited by the depth of the fairweather wave base</td><td>Expanded: can exceed the depth of the fairweather wave base</td></tr>
+                </tbody>
+            </table>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/pub_catuneanu2019a_fig39.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/pub_catuneanu2019a_fig39.png" style="max-width:760px" alt="Two sketches: an atypical forced regression with a fluvial topset, downstepping upper shoreface and sharp-based lower shoreface on the RSME; and a normal regression with upstepping upper shoreface and gradationally based lower shoreface." loading="lazy" width="1447" height="371"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 22.</strong> Criteria to separate atypical forced regressions with fluvial topsets from normal regressions that preserve their fluvial topsets. RSL: relative sea level; RSME: regressive surface of marine erosion. <em>Source: Catuneanu (2019), Fig. 39.</em></figcaption>
+            </figure>
+            <h3>13. When the subaerial unconformity forms during transgression</h3>
+            <p>Panel B of Figure 3 shows the less common case. Where fluvial profiles are steeper than the forced regressive and transgressive shoreline trajectories, upstream controls dominate all the way to the shoreline. The entire stage of regression then records progradation and aggradation in fluvial to coastal environments, so the falling stage has a fluvial topset, and the subaerial unconformity forms during transgression. The tracts are still defined by the shoreline trajectory, and forced and normal regressions are still separated by the criteria of section 12.</p>
+            <div class="warning-box">
+                <h4>Do not use the unconformity to find the falling stage</h4>
+                <p>The timing of the subaerial unconformity depends on the setting. The tract follows the shoreline, not the river.</p>
+            </div>
+        </section>
+
+        <!-- PART IV -->
+        <section class="section">
+            <h2>Part IV: Practice</h2>
+            <h3>14. Name the tracts</h3>
+            <p>Figure 23 is the Wheeler diagram of the model with five numbered intervals. The colour bar on the right gives the trajectory of each step (NR, FR, T). For each interval write down the trajectory, what came before, the surface at the base and at the top, and then the name of the tract.</p>
+            <figure class="figure-container">
+                <a class="zoom" href="img/m7/m7_lab_task.png" target="_blank" rel="noopener"><img class="wide" src="img/m7/m7_lab_task.png" alt="Wheeler diagram of the model with five intervals numbered 1 to 5 from base to top, separated by the BSFR, CC, MRS and MFS." loading="lazy" width="1447" height="508"></a>
+                <span class="fig-hint">Click to open full resolution</span>
+                <figcaption class="figure-caption"><strong>Figure 23.</strong> Five intervals to name. <em>Source: Wheeler Lab, the schematic geometric model of Module 6, with interval numbers added. WRS: wave-ravinement surface.</em></figcaption>
+            </figure>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><strong>1 (steps 0 to 6): HST.</strong> Normal regression that ends at the basal surface of forced regression. By definition a highstand follows a transgression; that transgression lies below the start of the model, so the name rests on the position of the interval before the fall.</p>
+                <p><strong>2 (steps 6 to 13): FSST.</strong> Forced regression, from the basal surface of forced regression to the correlative conformity. No bars landward of the shoreline.</p>
+                <p><strong>3 (steps 13 to 17): LST.</strong> Normal regression after a forced regression, from the correlative conformity to the maximum regressive surface.</p>
+                <p><strong>4 (steps 17 to 24): TST.</strong> Transgression, from the maximum regressive surface to the maximum flooding surface.</p>
+                <p><strong>5 (steps 24 to 30): HST.</strong> Normal regression after a transgression, above the maximum flooding surface.</p>
+                <p>Intervals 1, 3 and 5 are all normal regressions. The colour bar cannot separate them; their position does.</p>
+                <img class="wide" src="img/m7/m7_lab_answer.png" alt="The same Wheeler diagram with the intervals labelled HST, FSST, LST, TST and HST from base to top." loading="lazy" width="1447" height="508" style="max-width:100%;height:auto;margin-top:10px;">
+            </details>
+            <div class="key-concept">
+                <h4>Next step</h4>
+                <p>Open the Wheeler Lab, set the base-level fall to zero in the Experiment tab, and name the tracts that remain. Which two tracts cannot exist without a fall, and why?</p>
+            </div>
+        </section>
+
+        <section class="section key-points">
+            <h2>Key Points Summary</h2>
+            <ul>
+                <li>A systems tract is a stratal unit defined by a specific stacking pattern, forming the subdivision of a sequence; it is independent of scale</li>
+                <li>Three trajectories give four tracts: forced regression (FSST), transgression (TST), and normal regression after a forced regression (LST) or after a transgression (HST)</li>
+                <li>Every tract boundary is a surface of Module 5: BSFR, SU and CC, MRS, MFS</li>
+                <li>FSST: on land an unconformity in the common case, apart from terraces; sharp-based shoreface; deep-water gravity flows change from mudflows to high-density turbidites</li>
+                <li>LST: the topset returns and onlaps the unconformity; amalgamated channel fills; gradationally based shoreface; turbidites change from high to low density</li>
+                <li>TST: fines upward in rivers, on the shelf and in deep water; estuaries, backstepping beaches, ravinement, healing-phase wedges; a starved shelf with condensed sections</li>
+                <li>HST: coastal plain, shoreface and inner shelf all record; coarsening-upward shoreface; in rivers grain size decreases upward while the sand/mud ratio increases; pelagic sediment in deep water</li>
+                <li>Lowstand and highstand differ in what came before and in the curvature of the trajectory (concave up, convex up)</li>
+                <li>Forced and normal regressions are separated at the shoreface: stepping direction, sharp or gradational base, compressed or expanded thickness</li>
+                <li>A transgressive tract can contain a delta, and the subaerial unconformity can form during transgression: the tract is defined by the shoreline trajectory</li>
+            </ul>
+        </section>
+
+        <section class="reference-list">
+            <h4>Key References</h4>
+            <p><strong>Core reading:</strong> Catuneanu, O. (2019) Model-independent sequence stratigraphy. Earth-Science Reviews 188, 312–388 (section 5.2; Figs 37–39, 41, 67, 69, 70) • Catuneanu, O. (2006) Principles of Sequence Stratigraphy. Elsevier, Amsterdam (chapter 5; Figs 5.5, 5.7, 5.11, 5.26, 5.27, 5.44, 5.51, 5.52, 5.55, 5.56, 6.10, 6.11)</p>
+            <p><strong>Cited through Catuneanu (2006, 2019):</strong> Brown, L.F. Jr. &amp; Fisher, W.L. (1977) • Posamentier, H.W. et al. (1992) • Posamentier, H.W. &amp; Allen, G.P. (1993, 1999) • Shanley, K.W. &amp; McCabe, P.J. (1993)</p>
+        </section>
+
+        <section class="section quiz-section">
+            <h2>Self-Assessment Quiz</h2>
+            <p>Each question asks you to reason, not to recall. Options are shuffled every time the page loads.</p>
+            <button onclick="startQuiz()" class="start-quiz-btn">Start Quiz (12 Questions)</button>
+            <div id="quiz-container"></div>
+        </section>
+
+        <div class="module-nav">
+            <a href="module6_wheeler.html" class="nav-btn">← Previous: Wheeler Diagrams</a>
+            <a href="wheeler_lab.html" class="nav-btn">Open the Wheeler Lab →</a>
+        </div>
+    </main>
+
+
+<footer>
+        <div class="footer-inner">
+            <div class="footer-info">
+                <h4>GeoZentrum Nordbayern</h4>
+                <p>Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
+                <p>Course Instructor: <a href="mailto:luca.caracciolo@fau.de">PD Dr. Luca Caracciolo</a></p>
+            </div>
+        </div>
+    </footer>
+
+        <script>
+        const quizQuestions = [
+    {
+        "question": "Two packages both show a shoreline that moved forward and up. One is named lowstand, the other highstand. Which observation decides between them?",
+        "options": [
+            "What lies below: forced regressive deposits and an unconformity below the lowstand, transgressive deposits and a maximum flooding surface below the highstand",
+            "Their thickness: the highstand is always thicker",
+            "Their grain size: the lowstand is always coarser at the shoreline",
+            "Their distance from the present coast"
+        ],
+        "correct": 0,
+        "explanation": "Both are normal regressions. A lowstand follows a forced regression, a highstand follows a transgression, so the deposits and the surface below decide. The curvature of the trajectory (concave up, convex up) is the second criterion."
+    },
+    {
+        "question": "A well on the inner shelf shows a subaerial unconformity with a paleosol, directly overlain by amalgamated river channel sands. Which tract is missing as rock at this place, and why?",
+        "options": [
+            "The falling-stage systems tract: in the common case rivers degrade during the fall, so on land it is represented by the unconformity",
+            "The lowstand: it is never deposited on land",
+            "The transgressive tract: it is always eroded by ravinement",
+            "The highstand: an unconformity always removes it completely"
+        ],
+        "correct": 0,
+        "explanation": "In the common case the falling stage consists of marine deposits, apart from terraces. On land its time is in the subaerial unconformity; the amalgamated channel fills above are a candidate for the lowstand topset."
+    },
+    {
+        "question": "A shoreface sandstone rests with a sharp contact on shelf mudstone and is only a few metres thick. Seaward, the next shoreface body lies lower. What do these observations suggest?",
+        "options": [
+            "Forced regression: downstepping, a sharp base on the regressive surface of marine erosion, and a compressed shoreface",
+            "Normal regression: all shorefaces have sharp bases",
+            "Transgression: the mudstone below is a condensed section",
+            "Nothing: thickness and contacts are not criteria"
+        ],
+        "correct": 0,
+        "explanation": "The three criteria of Catuneanu (2019): downstepping of the upper shoreface, a sharp base, and a thickness limited by the depth of the fairweather wave base."
+    },
+    {
+        "question": "On a Wheeler diagram, an interval has bars that start at the shoreline, each further basinward than the one below, and nothing landward of them. Which tract is it?",
+        "options": [
+            "The falling-stage systems tract: offlap and a widening gap landward of the shoreline",
+            "The highstand: its bars are the shortest",
+            "The transgressive tract: the gap is the condensed section",
+            "The lowstand: the gap is closed by fluvial onlap"
+        ],
+        "correct": 0,
+        "explanation": "During forced regression no topset is laid down. The bars begin at the shoreline and step basinward (offlap), and the hiatus of the subaerial unconformity widens behind them."
+    },
+    {
+        "question": "A vertical section fines upward in river deposits, another fines upward on the shelf, and a third fines upward in deep water, all in the same interval. Which tract fits best?",
+        "options": [
+            "The transgressive systems tract: retrogradation of facies on the shelf, decreasing fluvial competence on land, and a change towards mudflow deposits in deep water",
+            "The falling stage: all its deposits fine upward",
+            "The highstand: it fines upward everywhere",
+            "The lowstand: its shoreface fines upward"
+        ],
+        "correct": 0,
+        "explanation": "In the table of grading trends (Catuneanu, 2006, Fig. 5.11) the transgressive tract is the only one with an upward decrease in all three settings."
+    },
+    {
+        "question": "In highstand river deposits the maximum grain size decreases upward, yet the proportion of sand to mud increases upward. How can both be true?",
+        "options": [
+            "Younger channel fills are finer, but the degree of channel amalgamation increases with time",
+            "The measurements must be wrong: the two always change together",
+            "Sand is blown in by wind late in the highstand",
+            "The sea floods the floodplain and removes the mud"
+        ],
+        "correct": 0,
+        "explanation": "This is the one exception in Catuneanu's table: grain size follows the decrease in slope and competence, while the sand/mud ratio follows the increasing degree of channel amalgamation."
+    },
+    {
+        "question": "Along one transgressive coast, one large river still builds a delta while the neighbouring small rivers have estuaries. Does the delta contradict the interpretation of a transgressive systems tract?",
+        "options": [
+            "No: the tract is defined by the overall retrogradation; at a single river mouth sedimentation can keep up with the rise",
+            "Yes: a delta proves a regression, so the tract must be highstand",
+            "Yes: transgressive tracts contain only estuaries",
+            "It cannot be decided without dating"
+        ],
+        "correct": 0,
+        "explanation": "River-mouth environments from estuaries to deltas may be part of a larger-scale transgressive systems tract, depending on the balance between sedimentation and base-level rise at each river mouth (Catuneanu, 2006)."
+    },
+    {
+        "question": "Why does a starved shelf with a condensed section form during transgression?",
+        "options": [
+            "Because sediment is trapped in aggrading rivers, estuaries and at the coast, so little riverborne sediment reaches the shelf",
+            "Because sea level is too high for sediment to settle",
+            "Because waves erode the whole shelf",
+            "Because rivers stop flowing during transgression"
+        ],
+        "correct": 0,
+        "explanation": "Most commonly the transgressive tract records the highest rates of fluvial aggradation, which leads to the lowest rates of riverborne sediment supply to the marine environment."
+    },
+    {
+        "question": "In the Wheeler Lab the base-level fall is set to zero. The shoreline still regresses, transgresses and regresses. Which tracts can be named?",
+        "options": [
+            "Transgressive and highstand only: without a forced regression there is no falling stage, and a lowstand must follow a forced regression",
+            "All four, because there are still three trajectories",
+            "Lowstand and transgressive only",
+            "None: without a fall there are no tracts"
+        ],
+        "correct": 0,
+        "explanation": "A normal regression that does not follow a forced regression is not a lowstand. The sequence consists of a transgressive and a highstand systems tract."
+    },
+    {
+        "question": "A basin-floor succession passes upward from mudflow deposits into thick high-density turbidites. Which part of the cycle does this record?",
+        "options": [
+            "The falling stage: shelf-edge instability early, then sand delivered to deep water late in the fall",
+            "The highstand: sand supply is highest when the shelf is widest",
+            "The late transgression: rapid deepening brings sand to the basin",
+            "The lowstand only: turbidites are restricted to it"
+        ],
+        "correct": 0,
+        "explanation": "Deep-water deposits coarsen upward through the falling stage, from mudflow deposits to high-density turbidites (Catuneanu, 2006, Figs 5.11, 5.26 and 5.27)."
+    },
+    {
+        "question": "In a setting with steep rivers and a nearby source area, river deposits lie on top of forced regressive shoreface deposits, and the subaerial unconformity is found higher up. How should the falling stage be identified?",
+        "options": [
+            "From the shoreline: downstepping, sharp-based, compressed shorefaces; the unconformity here formed during transgression",
+            "From the unconformity: the falling stage is always directly below it",
+            "It cannot exist, because rivers aggraded",
+            "From the river deposits: any topset proves normal regression"
+        ],
+        "correct": 0,
+        "explanation": "Where upstream controls dominate to the shoreline, the falling stage can have a fluvial topset and the subaerial unconformity forms during transgression. The trajectory still defines the tract."
+    },
+    {
+        "question": "A student writes: 'Unit X lies above the maximum flooding surface, so it is the highstand systems tract.' What is missing from this justification?",
+        "options": [
+            "The stacking pattern: the unit must show a normal regression (forestepping and upstepping) that follows the transgression",
+            "Nothing: position above the surface is sufficient",
+            "The absolute age of the unit",
+            "The thickness of the unit"
+        ],
+        "correct": 0,
+        "explanation": "A tract is defined by its stacking pattern. The bounding surface gives the position; the trajectory gives the name."
+    }
+];
+
+        quizQuestions.forEach(q => {
+            const right = q.options[q.correct];
+            for (let i = q.options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+            }
+            q.correct = q.options.indexOf(right);
+        });
+
+        let currentQuestion = 0, score = 0, answered = false;
+        function startQuiz() { document.querySelector('.start-quiz-btn').style.display = 'none'; currentQuestion = 0; score = 0; answered = false; loadQuestion(); }
+        function loadQuestion() { const q = quizQuestions[currentQuestion]; document.getElementById('quiz-container').innerHTML = `<div class="quiz-card"><div class="quiz-progress"><div class="progress-text">Question ${currentQuestion + 1} of ${quizQuestions.length}</div><div class="progress-bar"><div class="progress-fill" style="width: ${((currentQuestion + 1) / quizQuestions.length) * 100}%"></div></div></div><div class="question-text">${q.question}</div><div class="options-container">${q.options.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(${i})" id="option-${i}"><span class="option-letter">${String.fromCharCode(65 + i)}</span><span class="option-text">${opt}</span></button>`).join('')}</div><div id="feedback" class="feedback-box"></div><div class="quiz-navigation"><button onclick="previousQuestion()" class="quiz-nav-btn" ${currentQuestion === 0 ? 'disabled' : ''}>← Previous</button><button onclick="nextQuestion()" class="quiz-nav-btn" id="next-btn" disabled>${currentQuestion === quizQuestions.length - 1 ? 'See Results' : 'Next →'}</button></div></div>`; }
+        function selectAnswer(index) { if (answered) return; answered = true; const q = quizQuestions[currentQuestion], isCorrect = index === q.correct; if (isCorrect) score++; document.getElementById(`option-${index}`).classList.add(isCorrect ? 'correct' : 'incorrect'); if (!isCorrect) document.getElementById(`option-${q.correct}`).classList.add('correct'); document.querySelectorAll('.option-btn').forEach(b => b.disabled = true); const fb = document.getElementById('feedback'); fb.className = 'feedback-box ' + (isCorrect ? 'correct-feedback' : 'incorrect-feedback'); fb.innerHTML = `<strong>${isCorrect ? 'Correct.' : 'Not quite.'}</strong> ${q.explanation}`; fb.style.display = 'block'; document.getElementById('next-btn').disabled = false; }
+        function nextQuestion() { if (currentQuestion < quizQuestions.length - 1) { currentQuestion++; answered = false; loadQuestion(); } else { showResults(); } }
+        function previousQuestion() { if (currentQuestion > 0) { currentQuestion--; answered = false; loadQuestion(); } }
+        function showResults() { const percentage = Math.round((score / quizQuestions.length) * 100); let message; if (percentage >= 90) message = 'Outstanding.'; else if (percentage >= 75) message = 'Great work.'; else if (percentage >= 60) message = 'Good effort.'; else message = 'Revisit the sections behind the questions you missed (definition and naming: Part I; the four tracts: Part II; comparing tracts: Part III) and try again.'; document.getElementById('quiz-container').innerHTML = `<div class="quiz-card results-card"><h3>${message}</h3><div class="score-display"><span class="score-number">${score}</span> / ${quizQuestions.length}</div><div class="percentage">${percentage}%</div><button onclick="startQuiz()" class="start-quiz-btn" style="margin-top: 20px; display:inline-block;">Retake Quiz</button></div>`; }
+    </script>
+</body>
+</html>
